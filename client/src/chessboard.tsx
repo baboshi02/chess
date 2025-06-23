@@ -1,7 +1,8 @@
-import { useState } from "react";
-import { Chess, type Square, type Piece } from "chess.js";
+import { useRef, useState } from "react";
+import { Chess, type Square } from "chess.js";
 import { Chessboard } from "react-chessboard";
 import type { ChessboardProps } from "react-chessboard/dist/chessboard/types";
+import chessSound from "./external/chess_sound.mp4";
 
 interface Move {
   from: Square;
@@ -11,9 +12,9 @@ interface Move {
 const ModifiedChessBoard = (ChessBoardProps?: ChessboardProps) => {
   const [game, setGame] = useState(new Chess());
   const [isGameOver, setIsGameOver] = useState(false);
+  const audioRef = useRef(null);
 
   const makeAMove = (move: Move, gameCopy: Chess) => {
-    // Return the Move if valid or null if not
     return gameCopy.move(move);
   };
 
@@ -23,9 +24,13 @@ const ModifiedChessBoard = (ChessBoardProps?: ChessboardProps) => {
       availableMoves[Math.floor(Math.random() * availableMoves.length)],
     );
   };
+  const playChessSound = () => {
+    audioRef.current?.play();
+  };
 
   const onDrop = (sourceSquare: Square, targetSquare: Square) => {
     if (isGameOver) return;
+    //Create copy of the chess game and set it to the game state later
     const gameCopy: Chess = Object.create(Object.getPrototypeOf(game));
     Object.assign(gameCopy, game);
     const playerMove = makeAMove(
@@ -50,20 +55,22 @@ const ModifiedChessBoard = (ChessBoardProps?: ChessboardProps) => {
       return false;
     }
     setGame(gameCopy);
+    playChessSound();
     return true;
   };
 
   return (
     <>
+      <audio src={chessSound} ref={audioRef} />
       <Chessboard
         position={game.fen()}
         onPieceDrop={onDrop}
         {...ChessBoardProps}
       />
-      {isGameOver && <div> Sorry game is over</div>}
+      {isGameOver && <div>Game Over</div>}
       {isGameOver && (
         <button
-          className="bg-red-200 rounded-2xl p-2 hover:cursor-pointer hover:bg-red-500 "
+          className="  rounded-2xl p-2 hover:cursor-pointer hover:bg-red-500 "
           onClick={() => {
             setGame(new Chess());
             setIsGameOver(false);

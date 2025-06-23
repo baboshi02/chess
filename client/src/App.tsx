@@ -1,12 +1,14 @@
+import { Outlet } from "react-router";
 import ModifiedChessBoard from "./chessboard";
+import SideBar from "./components/SideBar";
 const App = () => {
   return (
-    <div className="h-screen bg-gray-200 flex">
-      <div className="outline outline-black grow-1 ">Game modes</div>
-      <div className="grow-4 flex justify-center items-center h-screen">
+    <div className="h-screen text-white bg-[#212121] flex">
+      <SideBar />
+      <div className="grow-4  flex justify-center items-center h-screen">
         <div>
           <h1>Chess Game</h1>
-          <ModifiedChessBoard boardWidth={500} />
+          <Outlet />
         </div>
       </div>
     </div>
