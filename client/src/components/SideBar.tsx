@@ -1,11 +1,20 @@
 import { Link } from "react-router";
 import { useLocation } from "react-router";
 
+interface Game {
+  name: string;
+  url: string;
+}
 const SideBar = () => {
   const { pathname } = useLocation();
-  const Games = [{ name: "Single Player", url: "/single_player" }];
+  const Games: Game[] = [
+    { name: "Single Player", url: "/single_player" },
+    { name: "Multiplayer", url: "/multiplayer" },
+    { name: "Puzzles", url: "/puzzles" },
+    { name: "message", url: "/message" },
+  ];
   return (
-    <div className=" bg-[#181818] justify-between  border-r p-1  border-r-black">
+    <div className=" bg-[#181818]  flex flex-col  border-r p-1  border-r-black">
       {Games.map((game) => (
         <Link
           to={game.url}
