@@ -1,23 +1,11 @@
-import { useEffect, useState } from "react";
-import { io } from "socket.io-client";
-const socket = io("localhost:3000");
+import { useState } from "react";
+import useConnectSocket from "./hooks/useSocket";
 const Messaging = () => {
   const [message, setMessage] = useState("");
-  const [messages, setMessages] = useState<string[]>([]);
-  useEffect(() => {
-    socket.on("message", (msg) => setMessages((prev) => [...prev, msg]));
-    return () => {
-      socket.off("message");
-    };
-  }, []);
+  const { socket, isConnected } = useConnectSocket("localhost:3000");
   return (
     <div>
-      <h1> send message</h1>
-      <div>
-        {messages.map((message) => (
-          <h1>{message}</h1>
-        ))}
-      </div>
+      {isConnected ? <h1>Connection established</h1> : <h1>No connection</h1>}
       <form
         className="w-full "
         onSubmit={(e) => {
