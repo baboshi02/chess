@@ -7,6 +7,7 @@ import ModifiedChessBoard from "./components/chessboard.tsx";
 import Messaging from "./pages/messaging.tsx";
 import Multiplayer from "./pages/Multiplayer.tsx";
 import SignIn from "./pages/SignIn.tsx";
+import LogIn from "./pages/LogIn.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -21,8 +22,9 @@ createRoot(document.getElementById("root")!).render(
           <Route path="/multiplayer" element={<Multiplayer />} />
           <Route path="/puzzles" element={<h1> puzzles to be added soon</h1>} />
           <Route path="/message" element={<Messaging />} />
-          <Route path="/signin" element={<SignIn />} />
         </Route>
+        <Route path="/signin" element={<SignIn />} />
+        <Route path="login" element={<LogIn />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,
