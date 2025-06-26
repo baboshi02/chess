@@ -1,0 +1,62 @@
+import { useState, type FormEvent } from "react";
+
+const SignIn = () => {
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const onSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const backend_url = "http://localhost:3000/signin";
+    fetch(backend_url, {
+      method: "post",
+      body: JSON.stringify({ firstName, lastName, email, password }),
+      headers: { "Content-Type": "application/json" },
+      mode: "cors",
+    })
+      .then((res) => res.json())
+      .then((data) => console.log(data));
+  };
+
+  return (
+    <form className=" flex text-black flex-col gap-2" onSubmit={onSubmit}>
+      <h1 className="text-3xl text-white "> Sign in</h1>
+      <input
+        className="bg-gray-100"
+        value={firstName}
+        onChange={(e) => setFirstName(e.target.value)}
+        placeholder="first name"
+        required
+      />
+      <input
+        className="bg-gray-100"
+        value={lastName}
+        onChange={(e) => setLastName(e.target.value)}
+        placeholder="last name"
+        required
+      />
+      <input
+        className="bg-gray-100"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        placeholder="email"
+        required
+      />
+      <input
+        className="bg-gray-100"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        placeholder="password"
+        required
+      />
+      <button
+        type="submit"
+        className="bg-red-200 rounded p-2 hover:bg-red-100 hover:cursor-pointer "
+      >
+        submit
+      </button>
+    </form>
+  );
+};
+
+export default SignIn;
