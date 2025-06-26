@@ -1,5 +1,5 @@
 import { useState } from "react";
-import useConnectSocket from "./hooks/useSocket";
+import useConnectSocket from "../hooks/useSocket";
 const Messaging = () => {
   const [message, setMessage] = useState("");
   const { socket, isConnected } = useConnectSocket("localhost:3000");
@@ -15,7 +15,7 @@ const Messaging = () => {
         }}
       >
         <input
-          className="absolute text-black bottom-0 left-0 right-0  h-6 bg-gray-100"
+          className=" text-black bottom-0 left-0 right-0  h-6 bg-gray-100"
           onChange={(e) => setMessage(e.target.value)}
           value={message}
         />

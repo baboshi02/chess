@@ -1,5 +1,4 @@
 import { Outlet } from "react-router";
-import ModifiedChessBoard from "./chessboard";
 import SideBar from "./components/SideBar";
 const App = () => {
   return (

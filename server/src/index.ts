@@ -35,13 +35,25 @@ app.get("/", (req, res) => {
   //throw new Error("Something went wring");
 });
 
-app.post("/signin", (req, res) => {
+app.post("/signin", async (req, res) => {
   const { firstName, lastName, email, createdAt, password }: UserInterface =
     req.body;
-  const User=new UserModel()
-  if User.find()
-  res.json({ message: "Sent successfully" });
-  res.status(200);
+  if (await UserModel.findOne({ email: email }).exec()) {
+    res.json({ message: "Email already in use" }).status(400);
+    return;
+  }
+  const createdUser = await UserModel.create({
+    firstName,
+    lastName,
+    email,
+    createdAt,
+    password,
+  });
+  res
+    .json({
+      message: "Successfully created user with ID" + createdUser.id,
+    })
+    .status(200);
 });
 
 app.get("/images", (req, res) => {

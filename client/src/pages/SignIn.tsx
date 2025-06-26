@@ -5,6 +5,7 @@ const SignIn = () => {
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     const backend_url = "http://localhost:3000/signin";
@@ -15,11 +16,15 @@ const SignIn = () => {
       mode: "cors",
     })
       .then((res) => res.json())
-      .then((data) => console.log(data));
+      .then((data) => {
+        setMessage(data.message);
+      });
   };
 
   return (
     <form className=" flex text-black flex-col gap-2" onSubmit={onSubmit}>
+      <div className="text-white"></div>
+      {message && <div className="text-red-500"> Message: {message}</div>}
       <h1 className="text-3xl text-white "> Sign in</h1>
       <input
         className="bg-gray-100"

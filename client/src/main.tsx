@@ -3,9 +3,10 @@ import { createRoot } from "react-dom/client";
 import "./styles.css";
 import App from "./App.tsx";
 import { BrowserRouter, Route, Routes } from "react-router";
-import ModifiedChessBoard from "./chessboard.tsx";
-import Messaging from "./messaging.tsx";
-import Multiplayer from "./Multiplayer.tsx";
+import ModifiedChessBoard from "./components/chessboard.tsx";
+import Messaging from "./pages/messaging.tsx";
+import Multiplayer from "./pages/Multiplayer.tsx";
+import SignIn from "./pages/SignIn.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -20,6 +21,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="/multiplayer" element={<Multiplayer />} />
           <Route path="/puzzles" element={<h1> puzzles to be added soon</h1>} />
           <Route path="/message" element={<Messaging />} />
+          <Route path="/signin" element={<SignIn />} />
         </Route>
       </Routes>
     </BrowserRouter>
