@@ -12,6 +12,7 @@ const SideBar = () => {
     { name: "Multiplayer", url: "/multiplayer" },
     { name: "Puzzles", url: "/puzzles" },
     { name: "Message", url: "/message" },
+    { name: "Dashboard", url: "/dashboard" },
   ];
   return (
     <div className=" bg-[#181818]  flex flex-col  border-r p-1  border-r-black">

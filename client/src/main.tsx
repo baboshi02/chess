@@ -8,6 +8,8 @@ import Messaging from "./pages/messaging.tsx";
 import Multiplayer from "./pages/Multiplayer.tsx";
 import SignIn from "./pages/SignIn.tsx";
 import LogIn from "./pages/LogIn.tsx";
+import ProtectedRoutes from "./components/ProtectedRoutes.tsx";
+import Dashboard from "./pages/Dashboard.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -22,9 +24,10 @@ createRoot(document.getElementById("root")!).render(
           <Route path="/multiplayer" element={<Multiplayer />} />
           <Route path="/puzzles" element={<h1> puzzles to be added soon</h1>} />
           <Route path="/message" element={<Messaging />} />
+          <Route path="/dashboard" element={<Dashboard />} />
         </Route>
         <Route path="/signin" element={<SignIn />} />
-        <Route path="login" element={<LogIn />} />
+        <Route path="/login" element={<LogIn />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,
