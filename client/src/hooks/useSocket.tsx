@@ -22,7 +22,8 @@ const useConnectSocket = (link: string) => {
       socket.off("disconnect");
       socket.off("reconnect");
     };
-  }, []);
+  }, [socket]);
+
   return { socket, isConnected };
 };
 export default useConnectSocket;

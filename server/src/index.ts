@@ -4,8 +4,8 @@ import { createServer } from "http";
 import path from "path";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
-import { UserInterface, UserModel } from "./models";
 import cors from "cors";
+import signInEndpoint from "./endpoints/signin";
 
 dotenv.config();
 const app = express();
@@ -23,7 +23,7 @@ mongoose
 io.on("connection", (socket) => {
   socket.on("message", (message) => {
     console.log("sender sent", message);
-    socket.emit("message", message);
+    socket.emit("message", "You sent: " + message);
   });
   socket.on("multiplayer", (move) => {
     console.log("the move played is:", move);
@@ -35,26 +35,7 @@ app.get("/", (req, res) => {
   //throw new Error("Something went wring");
 });
 
-app.post("/signin", async (req, res) => {
-  const { firstName, lastName, email, createdAt, password }: UserInterface =
-    req.body;
-  if (await UserModel.findOne({ email: email }).exec()) {
-    res.json({ message: "Email already in use" }).status(400);
-    return;
-  }
-  const createdUser = await UserModel.create({
-    firstName,
-    lastName,
-    email,
-    createdAt,
-    password,
-  });
-  res
-    .json({
-      message: "Successfully created user with ID" + createdUser.id,
-    })
-    .status(200);
-});
+app.post("/signin", signInEndpoint);
 
 app.get("/images", (req, res) => {
   res.sendFile(path.join(__dirname, "../images/image.png"));
