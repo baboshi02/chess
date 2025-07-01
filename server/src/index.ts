@@ -1,44 +1,65 @@
 import express from "express";
 import { Server } from "socket.io";
 import { createServer } from "http";
-import path from "path";
-import mongoose from "mongoose";
 import dotenv from "dotenv";
 import cors from "cors";
-import signInEndpoint from "./endpoints/signin";
+import signInController from "./controllers/signin";
+import cookieParser from "cookie-parser";
+import socketHandler from "./socketHandlers";
+import jwt, { JwtPayload } from "jsonwebtoken";
+import { UserModel } from "./models";
+import mongoose from "mongoose";
+import registerRouter from "./routers/register";
+import signinController from "./controllers/signin";
+import { register } from "module";
 
-dotenv.config();
-const app = express();
-app.use(cors({ origin: "http://localhost:5173", credentials: true }));
-app.use(express.json());
-const server = createServer(app);
-const io = new Server(server, { cors: { origin: "http://localhost:5173" } });
 const MONGOURL = process.env.MONGOURL;
 mongoose
-  .connect(MONGOURL!)
-  .then(() => console.log("socket connected successfully"))
+  .connect(MONGOURL || "")
+  .then(() => console.log("database connection successfully"))
   .catch(() => {
-    console.log("connection unsuccessfull");
+    console.log("database connection unsuccessfull");
   });
-io.on("connection", (socket) => {
-  socket.on("message", (message) => {
-    console.log("sender sent", message);
-    socket.emit("message", "You sent: " + message);
-  });
-  socket.on("multiplayer", (move) => {
-    console.log("the move played is:", move);
-    socket.emit("multiplayer", "Succesfully connected");
-  });
-});
+dotenv.config();
+const app = express();
+//middleware
+app.use(cors({ origin: "http://localhost:5173", credentials: true }));
+app.use(express.json());
+app.use(cookieParser());
+const server = createServer(app);
+const io = new Server(server, { cors: { origin: "http://localhost:5173" } });
+io.on("connection", socketHandler);
 app.get("/", (req, res) => {
   res.send("Hello world\n");
-  //throw new Error("Something went wring");
 });
 
-app.post("/signin", signInEndpoint);
+app.use("/register", registerRouter);
 
-app.get("/images", (req, res) => {
-  res.sendFile(path.join(__dirname, "../images/image.png"));
+app.get("/user", async (req, res) => {
+  console.log("params: ", req.params);
+  const { token } = req.cookies;
+  try {
+    const decoded = jwt.verify(
+      token,
+      process.env.JWT_SECRET || "",
+    ) as JwtPayload;
+    console.log("decoded: ", decoded);
+    if (!decoded) {
+      res.status(403).json({ message: "invalid cookie" });
+      return;
+    }
+    const id = decoded.id;
+    const user = await UserModel.findOne({ _id: id });
+    console.log("user: ", user);
+    res.json(user).status(200);
+  } catch {
+    res.status(401).json({ message: "JWT not verified" });
+  }
+});
+
+app.get("/users", async (req, res) => {
+  const User = await UserModel.find({});
+  res.status(200).json(User);
 });
 
 server.listen(3000, () => console.log("Listening in http://localhost:3000"));
