@@ -12,6 +12,8 @@ import mongoose from "mongoose";
 import registerRouter from "./routers/register";
 import signinController from "./controllers/signin";
 import { register } from "module";
+import authenticationMiddleWare from "./middleware/authentication";
+import userRouter from "./routers/userRouter";
 
 const MONGOURL = process.env.MONGOURL;
 mongoose
@@ -29,37 +31,7 @@ app.use(cookieParser());
 const server = createServer(app);
 const io = new Server(server, { cors: { origin: "http://localhost:5173" } });
 io.on("connection", socketHandler);
-app.get("/", (req, res) => {
-  res.send("Hello world\n");
-});
-
-app.use("/register", registerRouter);
-
-app.get("/user", async (req, res) => {
-  console.log("params: ", req.params);
-  const { token } = req.cookies;
-  try {
-    const decoded = jwt.verify(
-      token,
-      process.env.JWT_SECRET || "",
-    ) as JwtPayload;
-    console.log("decoded: ", decoded);
-    if (!decoded) {
-      res.status(403).json({ message: "invalid cookie" });
-      return;
-    }
-    const id = decoded.id;
-    const user = await UserModel.findOne({ _id: id });
-    console.log("user: ", user);
-    res.json(user).status(200);
-  } catch {
-    res.status(401).json({ message: "JWT not verified" });
-  }
-});
-
-app.get("/users", async (req, res) => {
-  const User = await UserModel.find({});
-  res.status(200).json(User);
-});
+app.use("/", registerRouter);
+app.use("/user", userRouter);
 
 server.listen(3000, () => console.log("Listening in http://localhost:3000"));

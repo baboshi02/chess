@@ -7,12 +7,12 @@ dotenv.config();
 const signinController = async (req: Request, res: Response) => {
   const { firstName, lastName, email, password }: UserInterface = req.body;
   if (!firstName || !lastName || !email || !password) {
-    res.json({ message: "You seem to be missing fields" }).status(403);
+    res.status(403).json({ message: "You seem to be missing fields" });
     return;
   }
   //Check if email exists
   if (await UserModel.findOne({ email: email })) {
-    res.status(402).json({ message: "Email already in use" });
+    res.status(403).json({ message: "Email already in use" });
     return;
   }
   const createdUser = await UserModel.create({

@@ -18,11 +18,13 @@ const authenticationMiddleWare = async (
     const { id } = decoded;
     const user = await UserModel.findById(id);
     if (!user) {
-      return res.send(404).json({ message: "user not found" });
+      res.status(404).json({ message: "user not found" });
+      return;
     }
     next();
   } catch {
-    return res.send(400).json({ message: "looks like user is not verified" });
+    res.status(400).json({ message: "looks like user is not verified" });
+    return;
   }
 };
 
