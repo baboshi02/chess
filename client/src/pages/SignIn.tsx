@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from "react";
-import { Link } from "react-router";
+import { useContext, useState, type FormEvent } from "react";
+import { Link, useNavigate } from "react-router";
+import { UserContext } from "../context/useContext";
 
 const SignIn = () => {
   const [firstName, setFirstName] = useState("");
@@ -8,19 +9,34 @@ const SignIn = () => {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const backend_url = "http://localhost:3000";
-  const onSubmit = (e: FormEvent) => {
+  const { setUser, setIsAuthenticated } = useContext(UserContext)!;
+  const navigate = useNavigate();
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    fetch(`${backend_url}/signin`, {
+    const res = await fetch(`${backend_url}/signin`, {
       method: "post",
       body: JSON.stringify({ firstName, lastName, email, password }),
       headers: { "Content-Type": "application/json" },
       mode: "cors",
       credentials: "include",
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        setMessage(data.message);
-      });
+    });
+    const data = await res.json();
+    if (res.status > 400) {
+      setMessage("There seems to be an error");
+      return;
+    }
+    if (res.status === 201) {
+      setUser(data.user);
+      setIsAuthenticated(true);
+      setFirstName("");
+      setLastName("");
+      setEmail("");
+      setPassword("");
+      navigate("/");
+      setMessage("");
+
+      return;
+    }
   };
 
   return (
@@ -66,16 +82,6 @@ const SignIn = () => {
           Already have an account
         </Link>
       </form>
-      <button
-        onClick={() =>
-          fetch(`${backend_url}/is_valid`, { credentials: "include" })
-            .then((res) => res.json())
-            .then((data) => console.log(data))
-        }
-        className="bg-red-500 rounded p-2 hover:bg-red-200 hover:cursor-pointer "
-      >
-        check cookie
-      </button>
     </div>
   );
 };

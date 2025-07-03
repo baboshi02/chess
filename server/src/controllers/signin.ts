@@ -35,6 +35,7 @@ const signinController = async (req: Request, res: Response) => {
     })
     .json({
       message: "Successfully created user with ID" + createdUser.id,
+      user: createdUser,
     });
 };
 export default signinController;
