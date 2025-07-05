@@ -30,7 +30,7 @@ const SideBar = () => {
     navigate("/signin");
   };
   return (
-    <div className=" bg-[#181818]  flex flex-col   p-1  ">
+    <div className=" bg-[#181818] flex flex-shrink-0 flex-col p-1  ">
       {Games.map((game) => (
         <Link
           to={game.url}

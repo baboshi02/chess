@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import jwt, { JwtPayload } from "jsonwebtoken";
 import { UserModel } from "../models";
 
+//TODO: fix user state
 dotenv.config();
 const authenticationMiddleWare = async (
   req: Request,
@@ -18,12 +19,12 @@ const authenticationMiddleWare = async (
     const { id } = decoded;
     const user = await UserModel.findById(id);
     if (!user) {
-      res.status(404).json({ message: "user not found" });
+      res.status(403).json({ message: "user not found" });
       return;
     }
     next();
   } catch {
-    res.status(400).json({ message: "looks like user is not verified" });
+    res.status(403).json({ message: "looks like user is not verified" });
     return;
   }
 };

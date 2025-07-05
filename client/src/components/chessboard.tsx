@@ -60,7 +60,7 @@ const ModifiedChessBoard = (ChessBoardProps?: ChessboardProps) => {
   };
 
   return (
-    <>
+    <div>
       <audio src={chessSound} ref={audioRef} />
       <Chessboard
         position={game.fen()}
@@ -79,7 +79,7 @@ const ModifiedChessBoard = (ChessBoardProps?: ChessboardProps) => {
           restart
         </button>
       )}
-    </>
+    </div>
   );
 };
 export default ModifiedChessBoard;

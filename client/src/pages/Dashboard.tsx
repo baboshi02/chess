@@ -3,19 +3,19 @@ import { useEffect, useState } from "react";
 const Dashboard = () => {
   const [users, setUsers] = useState([]);
   useEffect(() => {
-    fetch("http://localhost:3000/users")
+    fetch("http://localhost:3000/user/all")
       .then((res) => res.json())
-      .then((data) => setUsers(data));
+      .then((data) => setUsers(data.users));
   }, []);
   return (
-    <div>
+    <div className=" mx-auto ">
       <div>Users</div>
       <div className="grid grid-cols-6 gap-3">
-        <h1 className="text-3xl">first name</h1>
-        <h1 className="text-3xl">password</h1>
-        <h1 className="text-3xl">lastname</h1>
-        <h1 className="text-3xl">email</h1>
-        <h1 className="text-3xl">id</h1>
+        <h1 className="text-xl">first name</h1>
+        <h1 className="text-xl">password</h1>
+        <h1 className="text-xl">lastname</h1>
+        <h1 className="text-xl">email</h1>
+        <h1 className="text-xl">id</h1>
         <div></div>
         {users?.map(
           (user: {

@@ -8,11 +8,11 @@ const App = () => {
   return (
     <div className="h-screen text-white bg-[#212121] flex">
       <SideBar />
-      <div>{user && <h1>Hello {user.firstName}</h1>}</div>
-      <div className="grow-4  flex justify-center items-center h-screen">
-        <div>
-          <Outlet />
-        </div>
+      <div className="flex justify-center items-center  flex-grow relative   ">
+        {user && (
+          <h1 className="absolute top-2 left-2">Hello {user.firstName}</h1>
+        )}
+        <Outlet />
       </div>
     </div>
   );

@@ -6,43 +6,41 @@ import {
   type JSX,
   type SetStateAction,
 } from "react";
-
-interface User {
-  firstName: string;
-  lastName: string;
-  email: string;
-  [key: string]: any;
-}
+import type User from "../interfaces/user";
 
 interface UserContextInterface {
   user: User | null;
   isAuthenticated: boolean | null;
   setIsAuthenticated: Dispatch<SetStateAction<boolean | null>>;
-  setUser: Dispatch<SetStateAction<User | null>>;
 }
 export const UserContext = createContext<UserContextInterface | null>(null);
 
 const UserContextProvider = ({ children }: { children: JSX.Element }) => {
-  const [user, setUser] = useState<User | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
-  const checkAuthentication = async () => {
-    const res = await fetch("http://localhost:3000/user", {
-      credentials: "include",
-    });
-    if (res.status >= 400) return setIsAuthenticated(false);
-    const data = await res.json();
-    setUser(data);
-    setIsAuthenticated(true);
-  };
-
+  const [user, setUser] = useState<User | null>(null);
   useEffect(() => {
     try {
+      const checkAuthentication = async () => {
+        const res = await fetch("http://localhost:3000/user", {
+          credentials: "include",
+        });
+        if (res.status >= 400) return setIsAuthenticated(false);
+        setIsAuthenticated(true);
+      };
       checkAuthentication();
     } catch (err: any) {
       console.log(err);
     }
   }, []);
-  const value = { user, setUser, isAuthenticated, setIsAuthenticated };
+  useEffect(() => {
+    if (!isAuthenticated) setUser(null);
+    else {
+      fetch("http://localhost:3000/user", { credentials: "include" })
+        .then((res) => res.json())
+        .then((data) => setUser(data.user));
+    }
+  }, [isAuthenticated]);
+  const value = { user, isAuthenticated, setIsAuthenticated };
   return <UserContext.Provider value={value}>{children}</UserContext.Provider>;
 };
 

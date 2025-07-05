@@ -19,7 +19,7 @@ export const getUser = async (req: Request, res: Response) => {
     const { id } = decoded;
     const user = await UserModel.findById(id);
     if (!user) res.status(404).json({ message: "user not found" });
-    res.status(200).json(user);
+    res.status(200).json({ user, message: "UsersFoundSuccessfully" });
   } catch (e: any) {
     res.status(403).json({ message: "error verifying jwt" });
   }

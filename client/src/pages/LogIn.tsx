@@ -2,24 +2,24 @@ import { useContext, useState, type FormEvent } from "react";
 import { Link } from "react-router";
 import { useNavigate } from "react-router";
 import { UserContext } from "../context/useContext";
+import { Input, RedSubmitButton } from "../components/Input";
 const LogIn = () => {
-  const { setIsAuthenticated, setUser } = useContext(UserContext)!;
+  const emptyFields = { email: "", password: "" };
   const [message, setMessage] = useState<string | null>(null);
+  const [inputFields, setInputFields] = useState(emptyFields);
+  const { setIsAuthenticated } = useContext(UserContext)!;
   const navigate = useNavigate();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const submitHandler = async (e: FormEvent) => {
     e.preventDefault();
     const res = await fetch("http://localhost:3000/login", {
       credentials: "include",
       headers: { "Content-Type": "application/json" },
       method: "post",
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify(inputFields),
     });
     const data = await res.json();
     if (res.status != 200) return setMessage("Error: " + data.message);
     setIsAuthenticated(true);
-    setUser(data.user);
     navigate("/");
   };
   return (
@@ -29,27 +29,26 @@ const LogIn = () => {
         className="text-white flex flex-col gap-2"
       >
         <h1 className="text-3xl">Log in</h1>
-        <input
-          className="text-black bg-gray-200"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
+        <Input
+          value={inputFields.email}
+          onChange={(e) =>
+            setInputFields((prev) => {
+              return { ...prev, email: e.target.value };
+            })
+          }
           placeholder="email"
         />
-        <input
-          className="text-black bg-gray-200"
-          required
+        <Input
           placeholder="password"
           type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
+          value={inputFields.password}
+          onChange={(e) =>
+            setInputFields((prev) => {
+              return { ...prev, password: e.target.value };
+            })
+          }
         />
-        <button
-          type="submit"
-          className="bg-red-500 rounded p-1 hover:cursor-pointer hover:bg-red-200"
-        >
-          Submit
-        </button>
+        <RedSubmitButton>Submit</RedSubmitButton>
         <Link to={"/signin"}>Create account</Link>
       </form>
       {message && <div className="text-red-500 text-xl">{message}</div>}
