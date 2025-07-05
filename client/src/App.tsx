@@ -4,7 +4,7 @@ import { useContext } from "react";
 import { UserContext } from "./context/useContext";
 const App = () => {
   const { user, isAuthenticated } = useContext(UserContext)!;
-  if (isAuthenticated === false) return <Navigate to="/signin" />;
+  if (isAuthenticated === false) return <Navigate to="/login" />;
   return (
     <div className="h-screen text-white bg-[#212121] flex">
       <SideBar />

@@ -1,57 +1,59 @@
-import { useContext, useState, type FormEvent } from "react";
+import { useContext, useState } from "react";
 import { Link } from "react-router";
 import { useNavigate } from "react-router";
 import { UserContext } from "../context/useContext";
-import { Input, RedSubmitButton } from "../components/Input";
+import { ErrorMessage, Input, RedSubmitButton } from "../components/Input";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { logInSchema, type logInData } from "../interfaces/schemas/loginSchema";
 const LogIn = () => {
-  const emptyFields = { email: "", password: "" };
-  const [message, setMessage] = useState<string | null>(null);
-  const [inputFields, setInputFields] = useState(emptyFields);
   const { setIsAuthenticated } = useContext(UserContext)!;
+  const [message, setMessage] = useState();
   const navigate = useNavigate();
-  const submitHandler = async (e: FormEvent) => {
-    e.preventDefault();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<logInData>({ resolver: zodResolver(logInSchema) });
+  const onSubmit = async (data: logInData) => {
     const res = await fetch("http://localhost:3000/login", {
       credentials: "include",
       headers: { "Content-Type": "application/json" },
       method: "post",
-      body: JSON.stringify(inputFields),
+      body: JSON.stringify(data),
     });
-    const data = await res.json();
-    if (res.status != 200) return setMessage("Error: " + data.message);
+    if (res.status != 200) {
+      const data = await res.json();
+      setMessage(data.message);
+      return;
+    }
     setIsAuthenticated(true);
     navigate("/");
   };
   return (
     <div className="h-screen bg-[#212121] flex flex-col justify-center items-center">
       <form
-        onSubmit={(e) => submitHandler(e)}
+        onSubmit={handleSubmit(onSubmit)}
         className="text-white flex flex-col gap-2"
       >
         <h1 className="text-3xl">Log in</h1>
         <Input
-          value={inputFields.email}
-          onChange={(e) =>
-            setInputFields((prev) => {
-              return { ...prev, email: e.target.value };
-            })
-          }
+          {...register("email", { required: "Email is required" })}
           placeholder="email"
         />
+        {errors.email && <ErrorMessage>{errors.email.message}</ErrorMessage>}
         <Input
           placeholder="password"
           type="password"
-          value={inputFields.password}
-          onChange={(e) =>
-            setInputFields((prev) => {
-              return { ...prev, password: e.target.value };
-            })
-          }
+          {...register("password", { required: "Password is required" })}
         />
+        {errors.password && (
+          <ErrorMessage>{errors.password.message}</ErrorMessage>
+        )}
         <RedSubmitButton>Submit</RedSubmitButton>
+        {message && <ErrorMessage>{message}</ErrorMessage>}
         <Link to={"/signin"}>Create account</Link>
       </form>
-      {message && <div className="text-red-500 text-xl">{message}</div>}
     </div>
   );
 };

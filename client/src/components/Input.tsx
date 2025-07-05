@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, FC, InputHTMLAttributes } from "react";
+import type { ButtonHTMLAttributes, JSX, FC, InputHTMLAttributes } from "react";
 
 export const Input: FC<InputHTMLAttributes<HTMLInputElement>> = ({
   ...rest
@@ -26,3 +26,7 @@ export const RedSubmitButton: FC<ButtonHTMLAttributes<HTMLButtonElement>> = ({
     </button>
   );
 };
+
+export const ErrorMessage: JSX.ElementType = ({ children }) => (
+  <p className=" text-sm text-red-500">{children}</p>
+);

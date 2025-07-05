@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { Chess, type Square } from "chess.js";
 import { Chessboard } from "react-chessboard";
 import type { ChessboardProps } from "react-chessboard/dist/chessboard/types";
-import chessSound from "../external/chess_sound.mp4";
+import chessSound from "../public/chess_sound.mp4";
 
 interface Move {
   from: Square;

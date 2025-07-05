@@ -1,85 +1,70 @@
-import { useContext, useState, type FormEvent } from "react";
+import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { UserContext } from "../context/useContext";
-import { Input, RedSubmitButton } from "../components/Input";
+import { ErrorMessage, Input, RedSubmitButton } from "../components/Input";
+import {
+  signInSchema,
+  type signInData,
+} from "../interfaces/schemas/signInSchema";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
 
 const SignIn = () => {
   const [message, setMessage] = useState("");
-  const emptyFields = {
-    firstName: "",
-    lastName: "",
-    email: "",
-    password: "",
-  };
-  const [inputFields, setInputFields] = useState(emptyFields);
   const backend_url = "http://localhost:3000";
   const { setIsAuthenticated } = useContext(UserContext)!;
   const navigate = useNavigate();
-  const onSubmit = async (e: FormEvent) => {
-    e.preventDefault();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<signInData>({ resolver: zodResolver(signInSchema) });
+  const onSubmit = async (data: signInData) => {
     const res = await fetch(`${backend_url}/signin`, {
       method: "post",
-      body: JSON.stringify(inputFields),
+      body: JSON.stringify(data),
       headers: { "Content-Type": "application/json" },
       mode: "cors",
       credentials: "include",
     });
+    const resData = await res.json();
     if (res.status > 400) {
-      setMessage("There seems to be an error");
+      resData.message && setMessage(resData.message);
       return;
     }
     if (res.status === 201) {
       setIsAuthenticated(true);
-      setInputFields(emptyFields);
       navigate("/");
       setMessage("");
-
       return;
     }
   };
-
   return (
     <div className="h-screen bg-[#212121] flex justify-center items-center">
-      <form className=" flex text-black flex-col gap-2" onSubmit={onSubmit}>
+      <form
+        className=" flex text-black flex-col gap-2"
+        onSubmit={handleSubmit(onSubmit)}
+      >
         {message && <div className="text-red-500"> Message: {message}</div>}
         <h1 className="text-3xl text-white "> Sign in</h1>
+        <Input {...register("firstName")} placeholder="first name" />
+        {errors.firstName && (
+          <ErrorMessage>{errors.firstName.message}</ErrorMessage>
+        )}
+        <Input {...register("lastName")} placeholder="last name" />
+        {errors.lastName && (
+          <ErrorMessage>{errors.lastName.message}</ErrorMessage>
+        )}
+        <Input {...register("email")} placeholder="email" />
+        {errors.email && <ErrorMessage>{errors.email.message}</ErrorMessage>}
         <Input
-          value={inputFields.firstName}
-          onChange={(e) =>
-            setInputFields((prev) => {
-              return { ...prev, firstName: e.target.value };
-            })
-          }
-          placeholder="first name"
-        />
-        <Input
-          value={inputFields.lastName}
-          onChange={(e) =>
-            setInputFields((prev) => {
-              return { ...prev, lastName: e.target.value };
-            })
-          }
-          placeholder="last name"
-        />
-        <Input
-          value={inputFields.email}
-          onChange={(e) =>
-            setInputFields((prev) => {
-              return { ...prev, email: e.target.value };
-            })
-          }
-          placeholder="email"
-        />
-        <Input
-          className="bg-gray-100"
-          value={inputFields.password}
-          onChange={(e) =>
-            setInputFields((prev) => {
-              return { ...prev, password: e.target.value };
-            })
-          }
+          {...register("password")}
           placeholder="password"
+          type="password"
         />
+        {errors.password && (
+          <ErrorMessage>{errors.password.message}</ErrorMessage>
+        )}
         <RedSubmitButton>submit</RedSubmitButton>
         <Link className="text-white" to="/login">
           Already have an account

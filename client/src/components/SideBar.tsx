@@ -10,7 +10,7 @@ interface Game {
 const SideBar = () => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { setIsAuthenticated, setUser } = useContext(UserContext)!;
+  const { setIsAuthenticated } = useContext(UserContext)!;
   const Games: Game[] = [
     { name: "Single Player", url: "/single_player" },
     { name: "Multiplayer", url: "/multiplayer" },
@@ -25,9 +25,8 @@ const SideBar = () => {
     });
     if (res.status > 400) return alert("there was an error");
     setIsAuthenticated(false);
-    setUser(null);
 
-    navigate("/signin");
+    navigate("/login");
   };
   return (
     <div className=" bg-[#181818] flex flex-shrink-0 flex-col p-1  ">
