@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useReducer } from "react";
 import { Chess, type Square } from "chess.js";
 import { Chessboard } from "react-chessboard";
 import type { ChessboardProps } from "react-chessboard/dist/chessboard/types";
@@ -9,7 +9,12 @@ interface Move {
   to: Square;
   promotion?: string;
 }
+
+const reducer = (state: Chess, action) => {
+  return state;
+};
 const ModifiedChessBoard = (ChessBoardProps?: ChessboardProps) => {
+  const [state, dispatch] = useReducer(reducer, { game: new Chess() });
   const [game, setGame] = useState(new Chess());
   const [isGameOver, setIsGameOver] = useState(false);
   const audioRef = useRef(null);

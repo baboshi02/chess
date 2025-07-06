@@ -8,6 +8,7 @@ import {
 } from "../interfaces/schemas/signInSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import axios, { isAxiosError } from "axios";
 
 const SignIn = () => {
   const [message, setMessage] = useState("");
@@ -20,23 +21,24 @@ const SignIn = () => {
     formState: { errors },
   } = useForm<signInData>({ resolver: zodResolver(signInSchema) });
   const onSubmit = async (data: signInData) => {
-    const res = await fetch(`${backend_url}/signin`, {
-      method: "post",
-      body: JSON.stringify(data),
-      headers: { "Content-Type": "application/json" },
-      mode: "cors",
-      credentials: "include",
-    });
-    const resData = await res.json();
-    if (res.status > 400) {
-      resData.message && setMessage(resData.message);
-      return;
-    }
-    if (res.status === 201) {
-      setIsAuthenticated(true);
-      navigate("/");
-      setMessage("");
-      return;
+    try {
+      const res = await axios.post(`${backend_url}/signin`, data, {
+        headers: { "Content-Type": "application/json" },
+        withCredentials: true,
+      });
+      if (res.status === 201) {
+        setIsAuthenticated(true);
+        navigate("/");
+        setMessage("");
+      }
+    } catch (err) {
+      if (isAxiosError(err)) {
+        console.error("Error message: ", err.message);
+        if (err.response?.data) {
+          console.error("Server message: ", err.response.data.message);
+          setMessage(err.response.data.message);
+        }
+      }
     }
   };
   return (
@@ -45,7 +47,9 @@ const SignIn = () => {
         className=" flex text-black flex-col gap-2"
         onSubmit={handleSubmit(onSubmit)}
       >
-        {message && <div className="text-red-500"> Message: {message}</div>}
+        {message && (
+          <ErrorMessage className="text-red-500">{message}</ErrorMessage>
+        )}
         <h1 className="text-3xl text-white "> Sign in</h1>
         <Input {...register("firstName")} placeholder="first name" />
         {errors.firstName && (

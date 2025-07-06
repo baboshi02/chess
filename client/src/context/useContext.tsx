@@ -7,6 +7,7 @@ import {
   type SetStateAction,
 } from "react";
 import type User from "../interfaces/user";
+import axios from "axios";
 
 interface UserContextInterface {
   user: User | null;
@@ -19,25 +20,28 @@ const UserContextProvider = ({ children }: { children: JSX.Element }) => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const [user, setUser] = useState<User | null>(null);
   useEffect(() => {
-    try {
-      const checkAuthentication = async () => {
-        const res = await fetch("http://localhost:3000/user", {
-          credentials: "include",
+    const checkAuthentication = async () => {
+      try {
+        await axios.get("http://localhost:3000/user", {
+          withCredentials: true,
         });
-        if (res.status >= 400) return setIsAuthenticated(false);
         setIsAuthenticated(true);
-      };
-      checkAuthentication();
-    } catch (err: any) {
-      console.log(err);
-    }
+      } catch (err: any) {
+        setIsAuthenticated(false);
+        console.log(err);
+      }
+    };
+    checkAuthentication();
   }, []);
   useEffect(() => {
     if (!isAuthenticated) setUser(null);
     else {
-      fetch("http://localhost:3000/user", { credentials: "include" })
-        .then((res) => res.json())
-        .then((data) => setUser(data.user));
+      axios
+        .get("http://localhost:3000/user", { withCredentials: true })
+        .then((res) => setUser(res.data.user))
+        .catch((err) => {
+          console.error(err);
+        });
     }
   }, [isAuthenticated]);
   const value = { user, isAuthenticated, setIsAuthenticated };

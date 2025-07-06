@@ -1,11 +1,13 @@
+import axios from "axios";
 import { useEffect, useState } from "react";
 
 const Dashboard = () => {
   const [users, setUsers] = useState([]);
   useEffect(() => {
-    fetch("http://localhost:3000/user/all")
-      .then((res) => res.json())
-      .then((data) => setUsers(data.users));
+    axios
+      .get("http://localhost:3000/user/all")
+      .then((res) => setUsers(res.data.users))
+      .catch((err) => console.error(err));
   }, []);
   return (
     <div className=" mx-auto ">

@@ -6,6 +6,7 @@ import { ErrorMessage, Input, RedSubmitButton } from "../components/Input";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { logInSchema, type logInData } from "../interfaces/schemas/loginSchema";
+import axios, { isAxiosError } from "axios";
 const LogIn = () => {
   const { setIsAuthenticated } = useContext(UserContext)!;
   const [message, setMessage] = useState();
@@ -16,19 +17,24 @@ const LogIn = () => {
     formState: { errors },
   } = useForm<logInData>({ resolver: zodResolver(logInSchema) });
   const onSubmit = async (data: logInData) => {
-    const res = await fetch("http://localhost:3000/login", {
-      credentials: "include",
-      headers: { "Content-Type": "application/json" },
-      method: "post",
-      body: JSON.stringify(data),
-    });
-    if (res.status != 200) {
-      const data = await res.json();
-      setMessage(data.message);
-      return;
+    try {
+      const res = await axios.post("http://localhost:3000/login", data, {
+        withCredentials: true,
+        headers: { "Content-Type": "application/json" },
+      });
+      if (res.status != 200) {
+        setMessage(res.data.message);
+        return;
+      }
+      setIsAuthenticated(true);
+      navigate("/");
+    } catch (err) {
+      if (isAxiosError(err)) {
+        console.error("Axios error: ", err.message);
+        console.error("Status: ", err.response?.status);
+        console.error("Data: ", err.response?.data);
+      } else console.error("Unknown", err);
     }
-    setIsAuthenticated(true);
-    navigate("/");
   };
   return (
     <div className="h-screen bg-[#212121] flex flex-col justify-center items-center">

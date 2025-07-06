@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import "./styles.css";
 import App from "./App.tsx";
 import { BrowserRouter, Route, Routes } from "react-router";
-import ModifiedChessBoard from "./components/chessboard.tsx";
+import ChessBoard from "./components/chessboard.tsx";
 import Messaging from "./pages/messaging.tsx";
 import Multiplayer from "./pages/Multiplayer.tsx";
 import SignIn from "./pages/SignIn.tsx";
@@ -20,7 +20,7 @@ createRoot(document.getElementById("root")!).render(
             <Route index element={<h1> Choose the game mode you want</h1>} />
             <Route
               path="/single_player"
-              element={<ModifiedChessBoard boardWidth={500} />}
+              element={<ChessBoard boardWidth={500} />}
             />
             <Route path="/multiplayer" element={<Multiplayer />} />
             <Route

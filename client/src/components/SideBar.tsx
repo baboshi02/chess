@@ -2,6 +2,7 @@ import { useContext } from "react";
 import { Link, useNavigate } from "react-router";
 import { useLocation } from "react-router";
 import { UserContext } from "../context/useContext";
+import axios, { isAxiosError } from "axios";
 
 interface Game {
   name: string;
@@ -15,18 +16,21 @@ const SideBar = () => {
     { name: "Single Player", url: "/single_player" },
     { name: "Multiplayer", url: "/multiplayer" },
     { name: "Puzzles", url: "/puzzles" },
-    { name: "Message", url: "/message" },
-    { name: "Dashboard", url: "/dashboard" },
   ];
   const onLogout = async () => {
-    const res = await fetch("http://localhost:3000/logout", {
-      credentials: "include",
-      method: "post",
-    });
-    if (res.status > 400) return alert("there was an error");
-    setIsAuthenticated(false);
+    try {
+      await axios.post("http://localhost:3000/logout", undefined, {
+        withCredentials: true,
+      });
+      setIsAuthenticated(false);
 
-    navigate("/login");
+      navigate("/login");
+    } catch (err) {
+      alert("there was an error");
+      if (isAxiosError(err)) {
+        console.error(err.message);
+      }
+    }
   };
   return (
     <div className=" bg-[#181818] flex flex-shrink-0 flex-col p-1  ">
