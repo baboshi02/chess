@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import dotenv from "dotenv";
 import jwt, { JwtPayload } from "jsonwebtoken";
-import { UserModel } from "../models";
+import { UserModel } from "../models/user";
 
 //TODO: fix user state
 dotenv.config();
@@ -22,6 +22,7 @@ const authenticationMiddleWare = async (
       res.status(403).json({ message: "user not found" });
       return;
     }
+    (req as any).userID = user.id;
     next();
   } catch {
     res.status(403).json({ message: "looks like user is not verified" });

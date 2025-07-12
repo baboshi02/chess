@@ -1,4 +1,4 @@
-import { UserInterface, UserModel } from "../models";
+import { UserInterface, UserModel } from "../models/user";
 import { Request, Response } from "express";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";

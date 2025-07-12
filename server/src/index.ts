@@ -6,8 +6,10 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import mongoose from "mongoose";
 import registerRouter from "./routers/register";
-import userRouter from "./routers/userRouter";
+import userRouter from "./routers/user";
+import gameRouter from "./routers/game";
 import socketHandler from "./socketHandlers";
+import authenticationMiddleWare from "./middleware/authentication";
 
 const MONGOURL = process.env.MONGOURL;
 mongoose
@@ -26,5 +28,6 @@ const server = createServer(app);
 const io = new Server(server, { cors: { origin: "http://localhost:5173" } });
 io.on("connection", socketHandler);
 app.use("/", registerRouter);
-app.use("/user", userRouter);
+app.use("/user", authenticationMiddleWare, userRouter);
+app.use("/game", authenticationMiddleWare, gameRouter);
 server.listen(3000, () => console.log("Listening in http://localhost:3000"));
