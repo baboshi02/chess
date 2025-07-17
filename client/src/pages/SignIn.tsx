@@ -12,7 +12,6 @@ import axios, { isAxiosError } from "axios";
 
 const SignIn = () => {
   const [message, setMessage] = useState("");
-  const backend_url = "http://localhost:3000";
   const { setIsAuthenticated } = useContext(UserContext)!;
   const navigate = useNavigate();
   const {
@@ -22,7 +21,7 @@ const SignIn = () => {
   } = useForm<signInData>({ resolver: zodResolver(signInSchema) });
   const onSubmit = async (data: signInData) => {
     try {
-      const res = await axios.post(`${backend_url}/signin`, data, {
+      const res = await axios.post("/api/signin", data, {
         headers: { "Content-Type": "application/json" },
         withCredentials: true,
       });

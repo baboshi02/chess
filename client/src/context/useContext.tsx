@@ -13,6 +13,7 @@ interface UserContextInterface {
   user: User | null;
   isAuthenticated: boolean | null;
   setIsAuthenticated: Dispatch<SetStateAction<boolean | null>>;
+  [key: string]: any;
 }
 export const UserContext = createContext<UserContextInterface | null>(null);
 
@@ -22,13 +23,13 @@ const UserContextProvider = ({ children }: { children: JSX.Element }) => {
   useEffect(() => {
     const checkAuthentication = async () => {
       try {
-        await axios.get("http://localhost:3000/user", {
+        await axios.get("http://localhost:3000/users/me", {
           withCredentials: true,
         });
         setIsAuthenticated(true);
       } catch (err: any) {
         setIsAuthenticated(false);
-        console.log(err);
+        console.error(err);
       }
     };
     checkAuthentication();
@@ -37,7 +38,7 @@ const UserContextProvider = ({ children }: { children: JSX.Element }) => {
     if (!isAuthenticated) setUser(null);
     else {
       axios
-        .get("http://localhost:3000/user", { withCredentials: true })
+        .get("http://localhost:3000/users/me", { withCredentials: true })
         .then((res) => setUser(res.data.user))
         .catch((err) => {
           console.error(err);

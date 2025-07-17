@@ -30,3 +30,18 @@ export const RedSubmitButton: FC<ButtonHTMLAttributes<HTMLButtonElement>> = ({
 export const ErrorMessage: JSX.ElementType = ({ children }) => (
   <p className=" text-sm text-red-500">{children}</p>
 );
+
+export const Button: FC<ButtonHTMLAttributes<HTMLButtonElement>> = ({
+  children,
+  className,
+  ...rest
+}) => {
+  return (
+    <button
+      className={`border border-gray-600 rounded p-1 cursor-pointer hover:bg-gray-300 hover:text-black ${className}`}
+      {...rest}
+    >
+      {children}
+    </button>
+  );
+};

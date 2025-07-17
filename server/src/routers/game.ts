@@ -1,9 +1,11 @@
 import { Router } from "express";
-import createGameController from "../controllers/createGameController";
-import joinGameController from "../controllers/JoinGameController";
-import currentGameController from "../controllers/currentGameController";
+import createGameController from "../controllers/createGame";
+import joinGameController from "../controllers/joinGame";
+import showGameController from "../controllers/viewGame";
 
 const router = Router();
-router.post("/create_game", createGameController);
-router.post("/join_game", joinGameController);
+router.post("/", createGameController);
+router.get("/:id", joinGameController);
+//TODO: Create contoller for getting all games
+router.get("/", showGameController);
 export default router;

@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { io } from "socket.io-client";
 
-const useConnectSocket = (link: string) => {
+const useSocket = (link: string) => {
   const socket = io(link);
-  const [isConnected, setIsConnected] = useState(socket.connected);
+  const [isConnected, setIsConnected] = useState<boolean | null>(null);
   useEffect(() => {
     socket.on("connect", () => {
       console.log("Socket Connected...");
@@ -22,8 +22,8 @@ const useConnectSocket = (link: string) => {
       socket.off("disconnect");
       socket.off("reconnect");
     };
-  }, [socket]);
+  }, []);
 
   return { socket, isConnected };
 };
-export default useConnectSocket;
+export default useSocket;

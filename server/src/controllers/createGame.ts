@@ -6,8 +6,18 @@ const createGameController = async (req: Request, res: Response) => {
   try {
     const { userID } = req as any;
     const gameId = uuidv4();
+    const inGame = await GameModel.findOne({
+      $or: [{ player1: userID }, { player2: userID }],
+      isBegun: true,
+      isFinished: false,
+    });
+    console.log(inGame);
+    // if (inGame) {
+    //   res.status(400).json({ message: "Player already in Game" });
+    //   return;
+    // }
     await GameModel.create({ player1: userID, gameId });
-    res.status(201).json({ message: `Game Created with id: ${gameId} ` });
+    res.status(201).send(gameId);
   } catch (e) {
     res.status(400).json({ error: e });
   }

@@ -10,16 +10,18 @@ interface Game {
 }
 const SideBar = () => {
   const { pathname } = useLocation();
+  const { user } = useContext(UserContext)!;
   const navigate = useNavigate();
   const { setIsAuthenticated } = useContext(UserContext)!;
   const Games: Game[] = [
     { name: "Single Player", url: "/single_player" },
-    { name: "Multiplayer", url: "/multiplayer" },
+    { name: "Create Game", url: "/create_game" },
+    { name: "Join Game", url: "/join_game" },
     { name: "Puzzles", url: "/puzzles" },
   ];
   const onLogout = async () => {
     try {
-      await axios.post("http://localhost:3000/logout", undefined, {
+      await axios.post("/api/logout", undefined, {
         withCredentials: true,
       });
       setIsAuthenticated(false);
@@ -34,21 +36,25 @@ const SideBar = () => {
   };
   return (
     <div className=" bg-[#181818] flex flex-shrink-0 flex-col p-1  ">
-      {Games.map((game) => (
+      {Games.map((game, index) => (
         <Link
+          key={index}
           to={game.url}
           className={`${pathname == game.url && "bg-[#303030]"} hover:outline outline-[#303030] hover:cursor-pointer p-1 `}
         >
           {game.name}
         </Link>
       ))}
-      <button
-        onClick={onLogout}
-        className="mt-auto hover:bg-[#303030] hover:border-black rounded  cursor-pointer"
-      >
-        {" "}
-        logout
-      </button>
+      <div className="mt-auto">
+        {user && <p>Hello {user.firstName}</p>}
+        <button
+          onClick={onLogout}
+          className="hover:outline outline-[#303030] hover:cursor-pointer p-1 w-full "
+        >
+          {" "}
+          logout
+        </button>
+      </div>
     </div>
   );
 };

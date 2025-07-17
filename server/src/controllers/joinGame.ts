@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import { GameInterface, GameModel } from "../models/game";
 
 const joinGameController = async (req: Request, res: Response) => {
-  const { id } = req.body;
+  const { id } = req.params;
   if (!id) {
     res.status(400).json({ message: "Supply valid id in the json body" });
     return;

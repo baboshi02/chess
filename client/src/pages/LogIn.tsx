@@ -9,7 +9,7 @@ import { logInSchema, type logInData } from "../interfaces/schemas/loginSchema";
 import axios, { isAxiosError } from "axios";
 const LogIn = () => {
   const { setIsAuthenticated } = useContext(UserContext)!;
-  const [message, setMessage] = useState();
+  const [message, setMessage] = useState<string>();
   const navigate = useNavigate();
   const {
     register,
@@ -18,14 +18,10 @@ const LogIn = () => {
   } = useForm<logInData>({ resolver: zodResolver(logInSchema) });
   const onSubmit = async (data: logInData) => {
     try {
-      const res = await axios.post("http://localhost:3000/login", data, {
+      await axios.post("/api/login", data, {
         withCredentials: true,
         headers: { "Content-Type": "application/json" },
       });
-      if (res.status != 200) {
-        setMessage(res.data.message);
-        return;
-      }
       setIsAuthenticated(true);
       navigate("/");
     } catch (err) {
@@ -33,6 +29,9 @@ const LogIn = () => {
         console.error("Axios error: ", err.message);
         console.error("Status: ", err.response?.status);
         console.error("Data: ", err.response?.data);
+        err.response
+          ? setMessage(err.response?.data.message)
+          : setMessage(err.message);
       } else console.error("Unknown", err);
     }
   };

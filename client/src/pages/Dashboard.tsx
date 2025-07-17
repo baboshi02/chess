@@ -5,7 +5,7 @@ const Dashboard = () => {
   const [users, setUsers] = useState([]);
   useEffect(() => {
     axios
-      .get("http://localhost:3000/user/all")
+      .get("/api/users")
       .then((res) => setUsers(res.data.users))
       .catch((err) => console.error(err));
   }, []);
@@ -27,7 +27,7 @@ const Dashboard = () => {
             email: string;
             _id: string;
           }) => (
-            <>
+            <div key={user._id}>
               <div>{user.firstName}</div>
               <div>{user.password}</div>
               <div>{user.lastName}</div>
@@ -36,7 +36,7 @@ const Dashboard = () => {
               <button className="bg-red-500 rounded hover:cursor-pointer hover:bg-red-200 ">
                 delete
               </button>
-            </>
+            </div>
           ),
         )}
       </div>
