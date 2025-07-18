@@ -1,11 +1,28 @@
 import { Navigate, Outlet } from "react-router";
 import SideBar from "./components/SideBar";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { UserContext } from "./context/useContext";
+import socket from "./socket/socket";
 const App = () => {
   const { user, isAuthenticated } = useContext(UserContext)!;
   if (isAuthenticated === false) return <Navigate to="/login" />;
 
+  useEffect(() => {
+    socket.on("connect", () => {
+      console.log("Socket Connected...");
+    });
+    socket.on("disconnect", (reason) => {
+      console.log("Socket disconnected...", reason);
+    });
+    socket.on("reconnect", (attempts) => {
+      console.log("Reconnected after ", attempts, " atempt");
+    });
+    return () => {
+      socket.off("connect");
+      socket.off("disconnect");
+      socket.off("reconnect");
+    };
+  }, []);
   return (
     <div className="h-screen text-white bg-[#212121] flex">
       {!user ? (

@@ -1,13 +1,10 @@
-import { useEffect, useState } from "react";
 import chessimage from "../public/Chessboard.png";
 import axios from "axios";
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { useQuery } from "@tanstack/react-query";
-import useSocket from "../hooks/useSocket";
-
+import socket from "../socket/socket";
 const Game = ({ player1, gameId }: any) => {
   const navigate = useNavigate();
-  const { socket } = useSocket("http://localhost:3000");
   const handleClick = () => {
     socket.emit("join_game", gameId);
     navigate(`/games/${gameId}`);
