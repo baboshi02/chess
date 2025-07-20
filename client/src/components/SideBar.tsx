@@ -8,7 +8,7 @@ interface Game {
   name: string;
   url: string;
 }
-const SideBar = () => {
+const SideBar = ({ connected }: { connected: boolean | null }) => {
   const { pathname } = useLocation();
   const { user } = useContext(UserContext)!;
   const navigate = useNavigate();
@@ -54,6 +54,11 @@ const SideBar = () => {
           {" "}
           logout
         </button>
+        {connected === false ? (
+          <p className="bg-red-500 p-1"> disconnected</p>
+        ) : (
+          <p className="bg-green-500 p-1">connected</p>
+        )}
       </div>
     </div>
   );

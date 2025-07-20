@@ -29,9 +29,11 @@ const LogIn = () => {
         console.error("Axios error: ", err.message);
         console.error("Status: ", err.response?.status);
         console.error("Data: ", err.response?.data);
-        err.response
-          ? setMessage(err.response?.data.message)
-          : setMessage(err.message);
+        err.response?.status == 500
+          ? setMessage("Error Connecting to server")
+          : err.response?.data.message
+            ? setMessage(err.response?.data.message)
+            : setMessage(err.message);
       } else console.error("Unknown", err);
     }
   };

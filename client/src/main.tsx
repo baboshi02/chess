@@ -13,9 +13,10 @@ import CreateGame from "./pages/CreateGame.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
 import Game from "./pages/game.tsx";
+import SinglePlayer from "./pages/singlePlayer.tsx";
 
 //TODO: Migrate to react query
-const queryClient=new QueryClient()
+const queryClient = new QueryClient();
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <UserContextProvider>
@@ -24,10 +25,7 @@ createRoot(document.getElementById("root")!).render(
           <Routes>
             <Route path="/" element={<App />}>
               <Route index element={<h1> Choose the game mode you want</h1>} />
-              <Route
-                path="/single_player"
-                element={<ChessBoard boardWidth={500} />}
-              />
+              <Route path="/single_player" element={<SinglePlayer />} />
               <Route path="/join_game" element={<JoinGame />} />
               <Route path="/create_game" element={<CreateGame />} />
               <Route

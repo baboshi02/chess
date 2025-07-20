@@ -1,14 +1,17 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 import { Button } from "../components/Input";
 import axios from "axios";
 import socket from "../socket/socket";
 
 const CreateGame = () => {
+  const navigate = useNavigate();
   const [message, setMessage] = useState("");
   useEffect(() => {
     socket?.on("game_joined", (id) => {
       console.log("game joined");
       setMessage(`player ${id} joined...`);
+      navigate(`/games/${id}`);
     });
     return () => {
       socket?.off("game_joined");
