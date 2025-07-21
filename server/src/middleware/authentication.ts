@@ -22,7 +22,7 @@ const authenticationMiddleWare = async (
       res.status(403).json({ message: "user not found" });
       return;
     }
-    (req as any).userID = user.id;
+    (req as any).userId = user.id;
     next();
   } catch {
     res.status(403).json({ message: "looks like user is not verified" });

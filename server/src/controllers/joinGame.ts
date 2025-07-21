@@ -1,22 +1,25 @@
 import { Request, Response } from "express";
-import { GameInterface, GameModel } from "../models/game";
+import {
+  GameInterface,
+  GameModel,
+  getGame,
+  updateFields,
+} from "../models/game";
 
 const joinGameController = async (req: Request, res: Response) => {
-  const { id } = req.params;
-  if (!id) {
+  const { gameId } = req.params;
+  const { userId } = req as any;
+  if (!gameId) {
     res.status(400).json({ message: "Supply valid id in the json body" });
     return;
   }
-  const game = await GameModel.findOne({ gameId: id });
+  const game = await getGame(gameId);
   if (!game) {
     res.status(404).json({ message: "Game not found" });
     return;
   }
-  const { userID } = req as any;
-  game.player2 = userID;
-  game.isBegun = true;
-  await game.save();
-  res.status(200).json({ message: "You joined game with id: " + id });
+  await updateFields(gameId, { player2: userId, isBegun: true });
+  res.status(200).json({ message: "You joined game with id: " + gameId });
 };
 
 export default joinGameController;

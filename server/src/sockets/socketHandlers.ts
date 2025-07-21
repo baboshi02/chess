@@ -9,8 +9,5 @@ const socketHandler = (io: Server, socket: Socket) => {
     socket.join(gameId);
     io.to(gameId).emit("game_joined", gameId);
   });
-  socket.on("move", ({ from, to }) => {
-    console.log("from: ", from, "to: ", to);
-  });
 };
 export default socketHandler;
