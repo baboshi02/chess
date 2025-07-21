@@ -1,5 +1,5 @@
+import { DEFAULT_POSITION } from "chess.js";
 import { Schema, Document, model } from "mongoose";
-const defaultFEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 export interface GameInterface extends Document {
   player1: string;
   gameId: string;
@@ -7,7 +7,7 @@ export interface GameInterface extends Document {
   isFinished: boolean;
   isBegun: boolean;
   player2: string | undefined;
-  FEN: string;
+  fen: string;
 }
 
 const GameSchema = new Schema<GameInterface>({
@@ -17,7 +17,7 @@ const GameSchema = new Schema<GameInterface>({
   isFinished: { type: Boolean, default: false },
   isBegun: { type: Boolean, default: false },
   player2: { type: String, default: null },
-  FEN: { type: String, default: defaultFEN },
+  fen: { type: String, default: DEFAULT_POSITION },
 });
 
 export const GameModel = model<GameInterface>("Game", GameSchema);

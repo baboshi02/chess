@@ -31,6 +31,8 @@ app.use("/", registerRouter);
 app.use("/users", authenticationMiddleWare, userRouter);
 app.use("/games", authenticationMiddleWare, gameRouter);
 //sockets
-const io = new Server(server, { cors: { origin: "http://localhost:5173" } });
+export const io = new Server(server, {
+  cors: { origin: "http://localhost:5173" },
+});
 io.on("connection", (socket) => socketHandler(io, socket));
 server.listen(3000, () => console.log("Listening in http://localhost:3000"));

@@ -11,13 +11,12 @@ const createGameController = async (req: Request, res: Response) => {
       isBegun: true,
       isFinished: false,
     });
-    console.log(inGame);
     // if (inGame) {
     //   res.status(400).json({ message: "Player already in Game" });
     //   return;
     // }
     await GameModel.create({ player1: userID, gameId });
-    res.status(201).send(gameId);
+    res.status(201).json({ gameId });
   } catch (e) {
     res.status(400).json({ error: e });
   }
