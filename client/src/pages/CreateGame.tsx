@@ -9,12 +9,11 @@ const CreateGame = () => {
   const [message, setMessage] = useState("");
   useEffect(() => {
     socket?.on("game_joined", (id) => {
-      console.log("game joined");
       setMessage(`player ${id} joined...`);
       navigate(`/games/${id}`);
     });
     return () => {
-      socket?.off("game_joined");
+      socket.off("game_joined");
     };
   }, []);
   const handleClick = async () => {
@@ -22,8 +21,8 @@ const CreateGame = () => {
       const res = await axios.post("/api/games", undefined, {
         withCredentials: true,
       });
-      const gameId = res.data;
-      socket?.emit("create_game", gameId);
+      const { gameId } = res.data;
+      socket.emit("create_game", gameId);
       setMessage(
         `Game created with id:${gameId} Waiting for player to join...`,
       );

@@ -6,7 +6,7 @@ import socket from "./socket/socket";
 const App = () => {
   const { user, isAuthenticated } = useContext(UserContext)!;
   if (isAuthenticated === false) return <Navigate to="/login" />;
-  const [connected, setIsConnected] = useState<boolean | null>(null);
+  const [isConnected, setIsConnected] = useState<boolean | null>(null);
 
   useEffect(() => {
     socket.on("connect", () => {
@@ -33,7 +33,7 @@ const App = () => {
         <p>Loading...</p>
       ) : (
         <>
-          <SideBar />
+          <SideBar connected={isConnected} />
           <div className="flex justify-center items-center  flex-grow    ">
             <Outlet />
           </div>

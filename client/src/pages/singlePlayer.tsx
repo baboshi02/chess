@@ -1,6 +1,7 @@
 import { type Square, type Move, Chess } from "chess.js";
 import ChessBoard from "../components/chessboard";
 import { useRef, useState } from "react";
+import { Button } from "../components/Input";
 
 const SinglePlayer = () => {
   const chessRef = useRef(new Chess());
@@ -16,12 +17,40 @@ const SinglePlayer = () => {
     const moveMade = {
       from: source,
       to: destination,
+      promotion: "q",
     };
     chess.move(moveMade);
+    if (chess.isGameOver()) {
+      setIsGameOver(true);
+      setFen(chess.fen());
+      return;
+    }
     makeRandomMove();
     setFen(chess.fen());
   };
-  return <ChessBoard boardWidth={500} position={fen} onDrop={onDrop} />;
+  return (
+    <div>
+      <ChessBoard
+        isGameOver={isGameOver}
+        boardWidth={500}
+        position={fen}
+        onDrop={onDrop}
+      />
+      {isGameOver && (
+        <div>
+          <p>Game over</p>
+          <Button
+            onClick={() => {
+              chess.reset();
+              (setIsGameOver(false), setFen(chess.fen()));
+            }}
+          >
+            Restart
+          </Button>
+        </div>
+      )}
+    </div>
+  );
 };
 
 export default SinglePlayer;

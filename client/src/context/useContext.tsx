@@ -23,7 +23,7 @@ const UserContextProvider = ({ children }: { children: JSX.Element }) => {
   useEffect(() => {
     const checkAuthentication = async () => {
       try {
-        await axios.get("http://localhost:3000/users/me", {
+        await axios.get("/api/users/me", {
           withCredentials: true,
         });
         setIsAuthenticated(true);

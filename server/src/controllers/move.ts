@@ -5,18 +5,19 @@ import { Chess } from "chess.js";
 
 const moveController = async (req: Request, res: Response) => {
   try {
-    const { move, gameId } = req.body;
-    const gameFound = await GameModel.findOne({ gameId });
+    const { id } = req.params;
+    const { move } = req.body;
+    const gameFound = await GameModel.findOne({ gameId: id });
     if (!gameFound) {
       res.status(400).json({ message: "game not found" });
       return;
     }
     const game = new Chess(gameFound.fen);
     game.move(move);
-    if (!move) res.status(400).send("Invalid move");
-    await gameFound.updateOne({ $set: { fen: game.fen() } });
+    const fen = game.fen();
+    await gameFound.updateOne({ $set: { fen } });
     res.status(200).json({ message: "move successfull" });
-    io.to(gameId).emit("move", "moved successfully");
+    io.emit("move", { move, fen });
   } catch (error) {
     console.error(error);
     res.status(401).json({ message: "invalid move" });

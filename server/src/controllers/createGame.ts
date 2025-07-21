@@ -18,7 +18,7 @@ const createGameController = async (req: Request, res: Response) => {
     await GameModel.create({ player1: userID, gameId });
     res.status(201).json({ gameId });
   } catch (e) {
-    res.status(400).json({ error: e });
+    res.status(400).json({ messafe: e });
   }
 };
 
