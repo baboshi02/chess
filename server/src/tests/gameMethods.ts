@@ -1,2 +1,1 @@
 import {} from "jest";
-describe;

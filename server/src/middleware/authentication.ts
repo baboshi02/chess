@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import dotenv from "dotenv";
 import jwt, { JwtPayload } from "jsonwebtoken";
-import { UserModel } from "../models/user";
+import { getUserById } from "../models/user";
 
 //TODO: fix user state
 dotenv.config();
@@ -17,7 +17,7 @@ const authenticationMiddleWare = async (
       process.env.JWT_SECRET || "",
     ) as JwtPayload;
     const { id } = decoded;
-    const user = await UserModel.findById(id);
+    const user = await getUserById(id);
     if (!user) {
       res.status(403).json({ message: "user not found" });
       return;

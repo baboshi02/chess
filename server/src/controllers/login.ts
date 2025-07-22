@@ -1,12 +1,12 @@
 import { Request, Response } from "express";
-import { UserModel } from "../models/user";
+import { getUser } from "../models/user";
 import jwt from "jsonwebtoken";
 
 const loginController = async (req: Request, res: Response) => {
   try {
     const errorMessage = "email or password wrong";
     const { email, password } = req.body;
-    const user = await UserModel.findOne({ email: email });
+    const user = await getUser({ email });
     if (!user) {
       res.status(401).json({ message: errorMessage });
       return;

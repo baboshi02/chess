@@ -1,4 +1,4 @@
-import { UserInterface, UserModel } from "../models/user";
+import { createUser, userExists, UserInterface } from "../models/user";
 import { Request, Response } from "express";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
@@ -11,15 +11,14 @@ const signinController = async (req: Request, res: Response) => {
     return;
   }
   //Check if email exists
-  if (await UserModel.findOne({ email: email })) {
+  if (await userExists({ email: email })) {
     res.status(403).json({ message: "Email already in use" });
     return;
   }
-  const createdUser = await UserModel.create({
+  const createdUser = await createUser({
     firstName,
     lastName,
     email,
-    createdAt: Date.now(),
     password,
   });
   const token = jwt.sign(
