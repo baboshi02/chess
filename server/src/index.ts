@@ -24,8 +24,10 @@ const app = connectApp();
 //http
 const server = createServer(app);
 //sockets
-export const io = new Server(server, {
+const io = new Server(server, {
   cors: { origin: "http://localhost:5173" },
 });
+app.set("io", io);
 io.on("connection", (socket) => socketHandler(io, socket));
+
 server.listen(3000, () => console.log("Listening in http://localhost:3000"));

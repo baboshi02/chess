@@ -1,5 +1,4 @@
 import { type Request, type Response } from "express";
-import { io } from "..";
 import { getGame } from "../models/game";
 import { Chess } from "chess.js";
 
@@ -7,6 +6,7 @@ const moveController = async (req: Request, res: Response) => {
   try {
     const { gameId } = req.params;
     const { move } = req.body;
+    const io = req.app.get("io");
     const gameFound = await getGame(gameId);
     if (!gameFound) {
       res.status(400).json({ message: "game not found" });

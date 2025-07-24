@@ -1,15 +1,7 @@
-import {
-  Schema,
-  model,
-  Document,
-  Query,
-  FilterQuery,
-  RootFilterQuery,
-} from "mongoose";
+import { Schema, model, Document, RootFilterQuery } from "mongoose";
 
 export interface UserInterface extends Document {
-  firstName: string;
-  lastName: string;
+  userName: string;
   password: string;
   email: string;
   createdAt: string;
@@ -19,15 +11,14 @@ interface ExtendedUserInterface extends UserInterface {
 }
 
 const UserSchema = new Schema<UserInterface>({
-  firstName: { type: String, required: true },
-  lastName: { type: String, required: true },
+  userName: { type: String, required: true, unique: true },
   password: { type: String, required: true },
   createdAt: {
     type: String,
     immutable: true,
     default: Date.now().toLocaleString(),
   },
-  email: { type: String, required: true },
+  email: { type: String, required: true, unique: true },
 });
 
 export const UserModel = model<UserInterface>("User", UserSchema);
