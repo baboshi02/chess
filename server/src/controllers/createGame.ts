@@ -1,20 +1,27 @@
 import { Request, Response } from "express";
 import { v4 as uuidv4 } from "uuid";
-import { createGame } from "../models/game";
+import { createGame, isInGame } from "../models/game";
 
+class PlayerInGameError extends Error {
+  constructor(message?: string) {
+    super(message);
+  }
+}
 const createGameController = async (req: Request, res: Response) => {
   try {
     const { userId } = req as any;
     const gameId = uuidv4();
-    // const inGame = isInGame(userId);
-    // if (inGame) {
-    //   res.status(400).json({ message: "Player already in Game" });
-    //   return;
-    // }
+    const inGame = await isInGame(userId);
+    if (inGame) {
+      throw new PlayerInGameError();
+    }
     await createGame(userId, gameId);
     res.status(201).json({ gameId });
   } catch (e) {
-    res.status(400).json({ messafe: e });
+    if (e instanceof PlayerInGameError) {
+      res.status(409).json({ message: "User is already in game" });
+    }
+    res.status(400).json({ message: e });
   }
 };
 

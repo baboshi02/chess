@@ -1,25 +1,35 @@
 import { Request, Response } from "express";
+import { getGame, updateFields, isInGame } from "../models/game";
 import {
-  GameInterface,
-  GameModel,
-  getGame,
-  updateFields,
-} from "../models/game";
+  BaseApiError,
+  GameNotFoundError,
+  InvalidRequestParameter,
+  UserAlreadyInGameError,
+} from "../errors/ApiErrors";
 
 const joinGameController = async (req: Request, res: Response) => {
-  const { gameId } = req.params;
-  const { userId } = req as any;
-  if (!gameId) {
-    res.status(400).json({ message: "Supply valid id in the json body" });
-    return;
+  try {
+    const { gameId } = req.params;
+    const { userId } = req as any;
+    if (!gameId) {
+      throw new InvalidRequestParameter();
+    }
+    if (await isInGame(userId)) {
+      throw new UserAlreadyInGameError();
+    }
+    const game = await getGame(gameId);
+    if (!game) {
+      throw new GameNotFoundError();
+    }
+    await updateFields(gameId, { player2: userId, isBegun: true });
+    res.status(200).json({ message: "You joined game with id: " + gameId });
+  } catch (error) {
+    if (error instanceof BaseApiError) {
+      res.status(error.statusCode).json({ message: error.message });
+    } else {
+      res.status(400).json({ message: "Unknown error occured" });
+    }
   }
-  const game = await getGame(gameId);
-  if (!game) {
-    res.status(404).json({ message: "Game not found" });
-    return;
-  }
-  await updateFields(gameId, { player2: userId, isBegun: true });
-  res.status(200).json({ message: "You joined game with id: " + gameId });
 };
 
 export default joinGameController;
