@@ -1,20 +1,21 @@
 import { Router } from "express";
-import createGame from "../controllers/createGame";
-import joinGame from "../controllers/joinGame";
-import { availableGames, allGames } from "../controllers/viewGame";
-import move from "../controllers/move";
-import position from "../controllers/position";
-import joinedGames from "../controllers/joinedGames";
+import createGameController from "../controllers/createGame";
+import joinGameController from "../controllers/joinGame";
+import {
+  availableGamesController,
+  allGamesController,
+} from "../controllers/viewGame";
+import moveController from "../controllers/move";
+import positionController from "../controllers/position";
+import joinedGamesController from "../controllers/joinedGames";
 
 const router = Router();
-router.post("/", createGame);
-//get games that user is not participated in
-router.get("/available", availableGames);
-router.get("/all", allGames);
-//get games that user is participated in
-router.get("/", joinedGames);
-router.post("/:gameId", joinGame);
-router.post("/:gameId/move", move);
-router.get("/:gameId/position", position);
+router.post("/", createGameController);
+router.get("/available", availableGamesController);
+router.get("/all", allGamesController);
+router.get("/joined", joinedGamesController);
+router.post("/:gameId/join", joinGameController);
+router.post("/:gameId/move", moveController);
+router.get("/:gameId/position", positionController);
 //TODO: Create contoller for getting all games
 export default router;
