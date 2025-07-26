@@ -1,5 +1,4 @@
 import { Router } from "express";
-import authenticationMiddleWare from "../middleware/authentication";
 import {
   getAllUsersController,
   getUserController,

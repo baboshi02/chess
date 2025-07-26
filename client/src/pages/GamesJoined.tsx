@@ -10,7 +10,9 @@ const GamesJoined = () => {
   } = useQuery({
     queryKey: ["game"],
     queryFn: async () => {
-      const res = await axios.get("/api/games", { withCredentials: true });
+      const res = await axios.get("/api/games/joined", {
+        withCredentials: true,
+      });
       return res.data;
     },
   });
@@ -19,10 +21,10 @@ const GamesJoined = () => {
 
   return (
     <div className="h-screen flex-col overflow-y-scroll   p-2">
-      <h1>Available games</h1>
+      <h1>Joined games</h1>
       <div className="sm:grid sm:grid-cols-2 md:grid-cols-3  lg:grid-cols-4  gap-2">
         {games.map(({ player1, gameId }) => (
-          <GameCard player1={player1} gameId={gameId} />
+          <GameCard player1={player1} gameId={gameId} action="rejoin" />
         ))}
       </div>
     </div>

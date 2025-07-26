@@ -1,4 +1,4 @@
-import { userExists, getUser } from "../models/user";
+import { getUser } from "../models/user";
 import request from "supertest";
 import createApp from "../app";
 jest.mock("../models/user");

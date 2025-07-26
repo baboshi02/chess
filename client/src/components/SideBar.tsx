@@ -15,9 +15,11 @@ const SideBar = ({ connected }: { connected: boolean | null }) => {
   const { setIsAuthenticated } = useContext(UserContext)!;
   const Games: Game[] = [
     { name: "Single Player", url: "/single_player" },
-    { name: "Create Game", url: "/create_game" },
-    { name: "Join Game", url: "/join_game" },
-    { name: "Puzzles", url: "/puzzles" },
+    { name: "MultiPlayer", url: "/multiplayer" },
+    // { name: "Create Game", url: "/create_game" },
+    // { name: "Available Games ", url: "/available_games" },
+    // { name: "Puzzles", url: "/puzzles" },
+    { name: "Current Games", url: "/current_games" },
   ];
   const onLogout = async () => {
     try {
@@ -25,13 +27,12 @@ const SideBar = ({ connected }: { connected: boolean | null }) => {
         withCredentials: true,
       });
       setIsAuthenticated(false);
-
       navigate("/login");
     } catch (err) {
-      alert("there was an error");
       if (isAxiosError(err)) {
         console.error(err.message);
       }
+      console.error(err);
     }
   };
   return (

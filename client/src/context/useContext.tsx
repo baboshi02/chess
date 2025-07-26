@@ -3,49 +3,54 @@ import {
   useEffect,
   useState,
   type Dispatch,
-  type JSX,
   type SetStateAction,
+  type ReactNode, // Import ReactNode for more flexible children type
 } from "react";
 import type User from "../interfaces/user";
 import axios from "axios";
 
 interface UserContextInterface {
   user: User | null;
-  isAuthenticated: boolean | null;
-  setIsAuthenticated: Dispatch<SetStateAction<boolean | null>>;
-  [key: string]: any;
+  isAuthenticated: boolean;
+  setIsAuthenticated: Dispatch<SetStateAction<boolean>>;
 }
-export const UserContext = createContext<UserContextInterface | null>(null);
 
-const UserContextProvider = ({ children }: { children: JSX.Element }) => {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
+export const UserContext = createContext<UserContextInterface>({
+  user: null,
+  isAuthenticated: false,
+  setIsAuthenticated: () => {},
+});
+
+const UserContextProvider = ({ children }: { children: ReactNode }) => {
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [user, setUser] = useState<User | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
   useEffect(() => {
-    const checkAuthentication = async () => {
+    const checkAuthenticationAndFetchUser = async () => {
       try {
-        await axios.get("/api/users/me", {
+        const res = await axios.get("/api/users/me", {
           withCredentials: true,
         });
+        setUser(res.data);
         setIsAuthenticated(true);
       } catch (err: any) {
+        console.error("Authentication check failed:", err);
+        setUser(null);
         setIsAuthenticated(false);
-        console.error(err);
+      } finally {
+        setIsLoading(false);
       }
     };
-    checkAuthentication();
+    checkAuthenticationAndFetchUser();
   }, []);
-  useEffect(() => {
-    if (!isAuthenticated) setUser(null);
-    else {
-      axios
-        .get("http://localhost:3000/users/me", { withCredentials: true })
-        .then((res) => setUser(res.data.user))
-        .catch((err) => {
-          console.error(err);
-        });
-    }
-  }, [isAuthenticated]);
+
   const value = { user, isAuthenticated, setIsAuthenticated };
+
+  if (isLoading) {
+    return <div>Loading authentication...</div>;
+  }
+
   return <UserContext.Provider value={value}>{children}</UserContext.Provider>;
 };
 

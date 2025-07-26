@@ -37,3 +37,9 @@ export class GameOverError extends BaseApiError {
     super(400, message);
   }
 }
+export class UserNotFound extends BaseApiError {
+  constructor() {
+    const message = "User not found";
+    super(404, message);
+  }
+}

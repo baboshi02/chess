@@ -20,6 +20,7 @@ const createGameController = async (req: Request, res: Response) => {
   } catch (e) {
     if (e instanceof PlayerInGameError) {
       res.status(409).json({ message: "User is already in game" });
+      return;
     }
     res.status(400).json({ message: e });
   }

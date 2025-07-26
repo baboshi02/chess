@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { getUser, userExists } from "../models/user";
+import { getUser } from "../models/user";
 import jwt from "jsonwebtoken";
 
 class FieldsError extends Error {

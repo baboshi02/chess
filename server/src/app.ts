@@ -5,6 +5,7 @@ import userRouter from "./routers/user";
 import registerRouter from "./routers/register";
 import gameRouter from "./routers/game";
 import authenticationMiddleWare from "./middleware/authentication";
+//TODO: Add admin only routes
 const connectApp = () => {
   const app = express();
   //middleware
@@ -15,6 +16,6 @@ const connectApp = () => {
   app.use("/", registerRouter);
   app.use("/users", authenticationMiddleWare, userRouter);
   app.use("/games", authenticationMiddleWare, gameRouter);
-  return app
+  return app;
 };
 export default connectApp;

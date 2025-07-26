@@ -4,10 +4,9 @@ import { useContext, useEffect, useState } from "react";
 import { UserContext } from "./context/useContext";
 import socket from "./socket/socket";
 const App = () => {
-  const { user, isAuthenticated } = useContext(UserContext)!;
+  const { isAuthenticated } = useContext(UserContext);
   if (isAuthenticated === false) return <Navigate to="/login" />;
   const [isConnected, setIsConnected] = useState<boolean | null>(null);
-
   useEffect(() => {
     socket.on("connect", () => {
       console.log("Socket Connected...");
@@ -29,16 +28,14 @@ const App = () => {
   }, []);
   return (
     <div className="h-screen text-white bg-[#212121] flex">
-      {!user ? (
-        <p>Loading...</p>
-      ) : (
+      {
         <>
           <SideBar connected={isConnected} />
           <div className="flex justify-center items-center  flex-grow    ">
             <Outlet />
           </div>
         </>
-      )}
+      }
     </div>
   );
 };

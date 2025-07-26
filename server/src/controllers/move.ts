@@ -24,6 +24,7 @@ const moveController = async (req: Request, res: Response) => {
     if (game.isGameOver()) throw new GameOverError();
     game.move(move);
     const fen = game.fen();
+    io.emit("move", fen);
     await updateFields(gameId, { $set: { fen } });
     if (game.isGameOver()) {
       io.emit("game_over");
@@ -31,7 +32,6 @@ const moveController = async (req: Request, res: Response) => {
       res.status(200).json({ message: "Game over" });
       return;
     }
-    io.emit("move", fen);
     res.status(200).json({ message: "move successfull" });
   } catch (error: any) {
     if (error instanceof BaseApiError) {

@@ -3,7 +3,6 @@ import request from "supertest";
 import authenticationMiddleWare from "../middleware/authentication";
 import { getGame } from "../models/game";
 import { DEFAULT_POSITION } from "chess.js";
-import { Chess } from "chess.js";
 
 jest.mock("../middleware/authentication");
 jest.mock("../models/game");

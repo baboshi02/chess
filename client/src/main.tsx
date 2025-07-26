@@ -10,8 +10,11 @@ import AvailableGames from "./pages/AvailableGames.tsx";
 import CreateGame from "./pages/CreateGame.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
-import Multiplayer from "./pages/Multiplayer.tsx";
+import MultiPlayerGame from "./pages/MultiPlayerGame.tsx";
 import SinglePlayer from "./pages/singlePlayer.tsx";
+import JoinedGames from "./pages/GamesJoined.tsx";
+import MultiPlayer from "./pages/MultiPlayer.tsx";
+import MultiplayerIndex from "./components/MultiplayerIndex.tsx";
 
 //TODO: Migrate to react query
 const queryClient = new QueryClient();
@@ -24,13 +27,23 @@ createRoot(document.getElementById("root")!).render(
             <Route path="/" element={<App />}>
               <Route index element={<h1> Choose the game mode you want</h1>} />
               <Route path="/single_player" element={<SinglePlayer />} />
-              <Route path="/join_game" element={<AvailableGames />} />
-              <Route path="/create_game" element={<CreateGame />} />
+              <Route path="/multiplayer" element={<MultiPlayer />}>
+                <Route index element={<MultiplayerIndex />} />
+                <Route
+                  path="/multiplayer/available_games"
+                  element={<AvailableGames />}
+                />
+                <Route
+                  path="/multiplayer/create_game"
+                  element={<CreateGame />}
+                />
+                <Route path="/multiplayer/:id" element={<MultiPlayerGame />} />
+              </Route>
+              <Route path="/current_games" element={<JoinedGames />} />
               <Route
                 path="/puzzles"
                 element={<h1> puzzles to be added soon</h1>}
               />
-              <Route path="/games/:id" element={<Multiplayer />} />
             </Route>
             <Route path="/signin" element={<SignIn />} />
             <Route path="/login" element={<LogIn />} />

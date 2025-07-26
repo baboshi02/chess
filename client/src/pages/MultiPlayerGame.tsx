@@ -3,13 +3,12 @@ import ChessBoard from "../components/chessboard";
 import { DEFAULT_POSITION, type Square } from "chess.js";
 import { useEffect, useState } from "react";
 import socket from "../socket/socket";
-import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 //TODO: Change game joining and game creating logic to http in place of socket io
 const Multiplayer = () => {
   const { id } = useParams();
   const [fen, setFen] = useState(DEFAULT_POSITION);
-
+  const [isGameOver, setIsGameOver] = useState(false);
   const onDrop = async (source: Square, destination: Square) => {
     const move = {
       from: source,
@@ -26,11 +25,12 @@ const Multiplayer = () => {
       setFen(res.data.fen);
     };
     fetchData();
-    socket.on("move", ({ move, fen }) => {
+    socket.on("move", (fen) => {
+      console.log("fen: ", fen);
       setFen(fen);
     });
+    socket.on("game_over", () => setIsGameOver(true));
   }, []);
-  const [isGameOver, setIsGameOver] = useState(false);
   return (
     <div className="text-center">
       <ChessBoard
@@ -39,6 +39,7 @@ const Multiplayer = () => {
         isGameOver={isGameOver}
         onDrop={onDrop}
       />
+      {isGameOver && <p>Game Over</p>}
     </div>
   );
 };

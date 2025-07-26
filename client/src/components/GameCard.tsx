@@ -6,16 +6,18 @@ import chessimage from "../public/Chessboard.png";
 interface Props {
   player1: string;
   gameId: string;
+  action: "join" | "rejoin";
 }
-const GameCard = ({ player1, gameId }: Props) => {
+const GameCard = ({ player1, gameId, action }: Props) => {
   const navigate = useNavigate();
   const handleClick = async () => {
     try {
       socket.emit("join_game", gameId);
-      await axios.post(`/api/games/${gameId}`, undefined, {
-        withCredentials: true,
-      });
-      navigate(`/games/${gameId}`);
+      action === "join" &&
+        (await axios.post(`/api/games/${gameId}/join`, undefined, {
+          withCredentials: true,
+        }));
+      navigate(`/multiplayer/${gameId}`);
     } catch (error) {
       console.error(error);
     }
