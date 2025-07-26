@@ -14,12 +14,12 @@ const SideBar = ({ connected }: { connected: boolean | null }) => {
   const navigate = useNavigate();
   const { setIsAuthenticated } = useContext(UserContext)!;
   const Games: Game[] = [
-    { name: "Single Player", url: "/single_player" },
-    { name: "MultiPlayer", url: "/multiplayer" },
+    { name: "Single Player", url: "/single-player" },
+    { name: "Multiplayer", url: "/multiplayer" },
     // { name: "Create Game", url: "/create_game" },
     // { name: "Available Games ", url: "/available_games" },
     // { name: "Puzzles", url: "/puzzles" },
-    { name: "Current Games", url: "/current_games" },
+    { name: "Current Games", url: "/current-games" },
   ];
   const onLogout = async () => {
     try {

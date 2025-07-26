@@ -6,7 +6,7 @@ import socket from "../socket/socket";
 import axios from "axios";
 //TODO: Change game joining and game creating logic to http in place of socket io
 const Multiplayer = () => {
-  const { id } = useParams();
+  const { gameId } = useParams();
   const [fen, setFen] = useState(DEFAULT_POSITION);
   const [isGameOver, setIsGameOver] = useState(false);
   const onDrop = async (source: Square, destination: Square) => {
@@ -15,11 +15,11 @@ const Multiplayer = () => {
       to: destination,
       promotion: "q",
     };
-    await axios.post(`/api/games/${id}/move`, { move });
+    await axios.post(`/api/games/${gameId}/move`, { move });
   };
   useEffect(() => {
     const fetchData = async () => {
-      const res = await axios.get(`/api/games/${id}/position`, {
+      const res = await axios.get(`/api/games/${gameId}/position`, {
         withCredentials: true,
       });
       setFen(res.data.fen);

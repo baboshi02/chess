@@ -13,13 +13,13 @@ const MultiplayerIndex = () => {
       const { gameId } = res.data;
       //I am emitting create_game with game id to join socket room
       socket.emit("create_game", gameId);
-      navigate("/multiplayer/create_game");
+      navigate("/multiplayer/create-game");
     } catch (e) {
       console.error(e);
     }
   };
   const handleJoinGame = () => {
-    navigate("/multiplayer/available_games");
+    navigate("/multiplayer/available-games");
   };
   return (
     <div>

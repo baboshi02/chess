@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { Chess, type Square } from "chess.js";
+import { useRef } from "react";
+import { type Square } from "chess.js";
 import { Chessboard } from "react-chessboard";
 import type { ChessboardProps } from "react-chessboard/dist/chessboard/types";
 import chessSound from "../public/chess_sound.mp4";

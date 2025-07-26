@@ -1,4 +1,4 @@
-import { type Square, type Move, Chess } from "chess.js";
+import { type Square, Chess } from "chess.js";
 import ChessBoard from "../components/chessboard";
 import { useRef, useState } from "react";
 import { Button } from "../components/Input";
