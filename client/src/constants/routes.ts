@@ -9,4 +9,5 @@ export const ROUTES = {
   PUZZLES: "/puzzles",
   SIGNIN: "/signin",
   LOGIN: "/login",
+  WILDCARD: "/*",
 };

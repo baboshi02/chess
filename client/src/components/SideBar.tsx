@@ -1,14 +1,36 @@
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useLocation } from "react-router";
 import { UserContext } from "../context/useContext";
 import axios, { isAxiosError } from "axios";
+import socket from "../socket/socket";
 
 interface Game {
   name: string;
   url: string;
 }
-const SideBar = ({ connected }: { connected: boolean | null }) => {
+const SideBar = () => {
+  const [isConnected, setIsConnected] = useState<boolean | null>(null);
+  useEffect(() => {
+    socket.on("connect", () => {
+      console.log("Socket Connected...");
+      setIsConnected(true);
+    });
+    socket.on("disconnect", (reason) => {
+      console.log("Socket disconnected...", reason);
+      setIsConnected(false);
+    });
+    socket.on("reconnect", (attempts) => {
+      console.log("Reconnected after ", attempts, " atempt");
+      setIsConnected(true);
+    });
+    return () => {
+      socket.off("connect");
+      socket.off("disconnect");
+      socket.off("reconnect");
+    };
+  }, []);
+
   const { pathname } = useLocation();
   const { user } = useContext(UserContext)!;
   const navigate = useNavigate();
@@ -55,7 +77,7 @@ const SideBar = ({ connected }: { connected: boolean | null }) => {
           {" "}
           logout
         </button>
-        {connected === false ? (
+        {isConnected === false ? (
           <p className="bg-red-500 p-1"> disconnected</p>
         ) : (
           <p className="bg-green-500 p-1">connected</p>

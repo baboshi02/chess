@@ -1,11 +1,7 @@
 import z from "zod";
 
 export const signInSchema = z.object({
-  firstName: z
-    .string()
-    .min(5, "Atleast 5 characters")
-    .max(13, "Atmost 13 characters"),
-  lastName: z
+  userName: z
     .string()
     .min(5, "Atleast 5 characters")
     .max(13, "Atmost 13 characters"),

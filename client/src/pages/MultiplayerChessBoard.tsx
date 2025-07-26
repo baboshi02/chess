@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import socket from "../socket/socket";
 import axios from "axios";
 //TODO: Change game joining and game creating logic to http in place of socket io
-const Multiplayer = () => {
+const MultiplayerChessBoard = () => {
   const { gameId } = useParams();
   const [fen, setFen] = useState(DEFAULT_POSITION);
   const [isGameOver, setIsGameOver] = useState(false);
@@ -44,4 +44,4 @@ const Multiplayer = () => {
   );
 };
 
-export default Multiplayer;
+export default MultiplayerChessBoard;

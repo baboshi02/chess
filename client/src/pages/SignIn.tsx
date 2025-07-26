@@ -1,7 +1,9 @@
 import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { UserContext } from "../context/useContext";
-import { ErrorMessage, Input, RedSubmitButton } from "../components/Input";
+import { ErrorMessage } from "../components/Message";
+import { RedSubmitButton } from "../components/Button";
+import { Input } from "../components/Input";
 import {
   signInSchema,
   type signInData,
@@ -11,7 +13,7 @@ import { useForm } from "react-hook-form";
 import axios, { isAxiosError } from "axios";
 
 const SignIn = () => {
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState<string>();
   const { setIsAuthenticated } = useContext(UserContext)!;
   const navigate = useNavigate();
   const {
@@ -40,35 +42,27 @@ const SignIn = () => {
       }
     }
   };
+  errors.userName && setMessage(errors.userName.message);
+  errors.email && setMessage(errors.email.message);
+  errors.password && setMessage(errors.password.message);
   return (
     <div className="h-screen bg-[#212121] flex justify-center items-center">
       <form
         className=" flex text-black flex-col gap-2"
         onSubmit={handleSubmit(onSubmit)}
       >
-        {message && (
-          <ErrorMessage className="text-red-500">{message}</ErrorMessage>
-        )}
         <h1 className="text-3xl text-white "> Sign in</h1>
-        <Input {...register("firstName")} placeholder="first name" />
-        {errors.firstName && (
-          <ErrorMessage>{errors.firstName.message}</ErrorMessage>
-        )}
-        <Input {...register("lastName")} placeholder="last name" />
-        {errors.lastName && (
-          <ErrorMessage>{errors.lastName.message}</ErrorMessage>
-        )}
+        <Input {...register("userName")} placeholder="username" />
         <Input {...register("email")} placeholder="email" />
-        {errors.email && <ErrorMessage>{errors.email.message}</ErrorMessage>}
         <Input
           {...register("password")}
           placeholder="password"
           type="password"
         />
-        {errors.password && (
-          <ErrorMessage>{errors.password.message}</ErrorMessage>
-        )}
         <RedSubmitButton>submit</RedSubmitButton>
+        {message && (
+          <ErrorMessage className="text-red-500">{message}</ErrorMessage>
+        )}
         <Link className="text-white" to="/login">
           Already have an account
         </Link>

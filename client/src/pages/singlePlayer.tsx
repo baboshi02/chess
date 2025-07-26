@@ -1,9 +1,9 @@
 import { type Square, Chess } from "chess.js";
 import ChessBoard from "../components/chessboard";
 import { useRef, useState } from "react";
-import { Button } from "../components/Input";
+import { Button } from "../components/Button";
 
-const SinglePlayer = () => {
+const SinglePlayerChessBoard = () => {
   const chessRef = useRef(new Chess());
   const chess = chessRef.current;
   const [isGameOver, setIsGameOver] = useState(false);
@@ -53,4 +53,4 @@ const SinglePlayer = () => {
   );
 };
 
-export default SinglePlayer;
+export default SinglePlayerChessBoard;

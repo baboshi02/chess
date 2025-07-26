@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router";
-import { Button } from "./Input";
+import { Button } from "./Button";
 import axios from "axios";
 import socket from "../socket/socket";
 
