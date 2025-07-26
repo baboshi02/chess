@@ -1,14 +1,13 @@
 import { type Request, type Response } from "express";
-import { GameModel, getGame } from "../models/game";
-
-const position = async (req: Request, res: Response) => {
+import { getGame } from "../models/game";
+const chessPositionController = async (req: Request, res: Response) => {
   try {
     const { gameId } = req.params;
-    const fen = await getGame(gameId, "fen");
+    const fen = await getGame(gameId, "fen -_id");
     res.status(200).json(fen);
   } catch (error) {
     res.status(400).json({ message: "error occured" });
   }
 };
 
-export default position;
+export default chessPositionController;

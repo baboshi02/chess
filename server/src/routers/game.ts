@@ -6,7 +6,7 @@ import {
   allGamesController,
 } from "../controllers/viewGame";
 import moveController from "../controllers/move";
-import positionController from "../controllers/position";
+import positionController from "../controllers/gamePosition";
 import joinedGamesController from "../controllers/joinedGames";
 
 const router = Router();

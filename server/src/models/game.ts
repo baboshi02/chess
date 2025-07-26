@@ -35,7 +35,7 @@ export const getAllGames = async () => {
   return await GameModel.find({});
 };
 export const getGame = async (gameId: string, options?: string) => {
-  const game = await GameModel.findOne({ gameId }, options);
+  const game = await GameModel.findOne({ gameId }, options, { _id: 0 });
   return game;
 };
 export const getAvailableGames = async (userId: string) => {

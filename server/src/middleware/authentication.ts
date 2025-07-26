@@ -17,7 +17,6 @@ const authenticationMiddleWare = async (
   next: NextFunction,
 ) => {
   try {
-    console.log("herro");
     const { token } = req.cookies;
     const decoded = jwt.verify(
       token,

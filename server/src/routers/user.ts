@@ -1,8 +1,11 @@
 import { Router } from "express";
 import authenticationMiddleWare from "../middleware/authentication";
-import { getAllUsers, getUser } from "../controllers/getUsers";
+import {
+  getAllUsersController,
+  getUserController,
+} from "../controllers/getUsers";
 
 const userRouter = Router();
-userRouter.get("/me", getUser);
-userRouter.get("/", getAllUsers);
+userRouter.get("/me", getUserController);
+userRouter.get("/", getAllUsersController);
 export default userRouter;
