@@ -19,9 +19,21 @@ export class InvalidRequestParameter extends BaseApiError {
   }
 }
 
+export class InvalidBodyError extends BaseApiError {
+  constructor(message: string = "Invalid Body Error") {
+    super(400, message);
+  }
+}
 export class GameNotFoundError extends BaseApiError {
   constructor() {
     const message = "The requested game was not found.";
     super(404, message);
+  }
+}
+
+export class GameOverError extends BaseApiError {
+  constructor() {
+    const message = "The game is over";
+    super(400, message);
   }
 }

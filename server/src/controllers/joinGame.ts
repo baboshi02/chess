@@ -28,6 +28,7 @@ const joinGameController = async (req: Request, res: Response) => {
       res.status(error.statusCode).json({ message: error.message });
     } else {
       res.status(400).json({ message: "Unknown error occured" });
+      console.error(error);
     }
   }
 };

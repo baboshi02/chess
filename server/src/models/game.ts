@@ -1,5 +1,5 @@
 import { DEFAULT_POSITION } from "chess.js";
-import { Schema, Document, model } from "mongoose";
+import { Schema, Document, model, UpdateQuery } from "mongoose";
 export interface GameInterface extends Document {
   player1: string;
   gameId: string;
@@ -48,9 +48,9 @@ export const getAvailableGames = async (userId: string) => {
 };
 export const updateFields = async (
   gameId: string,
-  fields: Partial<GameInterface>,
+  update: UpdateQuery<GameInterface>,
 ) => {
-  await GameModel.updateOne({ gameId }, fields);
+  await GameModel.updateOne({ gameId }, update);
 };
 export const getJoinedGames = async (userId: string) => {
   const joinedGames = await GameModel.find({
