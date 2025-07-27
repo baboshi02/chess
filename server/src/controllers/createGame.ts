@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { v4 as uuidv4 } from "uuid";
-import { createGame, isInGame } from "../models/game";
+import { createGame, isInGame } from "../database/game";
 
 class PlayerInGameError extends Error {
   constructor(message?: string) {

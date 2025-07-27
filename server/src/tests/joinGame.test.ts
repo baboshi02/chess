@@ -1,10 +1,10 @@
 import authenticationMiddleWare from "../middleware/authentication";
 import request from "supertest";
 import createApp from "../app";
-import { getGame, isInGame } from "../models/game";
+import { getGame, isInGame } from "../database/game";
 
 jest.mock("../middleware/authentication");
-jest.mock("../models/game");
+jest.mock("../database/game");
 
 describe("Post /game/:gameId/join", () => {
   const app = createApp();

@@ -1,9 +1,13 @@
 import createApp from "../app";
 import request from "supertest";
 import authenticationMiddleWare from "../middleware/authentication";
-import { getAllGames, getAvailableGames, getJoinedGames } from "../models/game";
+import {
+  getAllGames,
+  getAvailableGames,
+  getJoinedGames,
+} from "../database/game";
 
-jest.mock("../models/game");
+jest.mock("../database/game");
 jest.mock("../middleware/authentication", () => ({
   __esModule: true,
   default: jest.fn((req, res, next) => {

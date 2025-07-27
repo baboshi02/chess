@@ -1,5 +1,5 @@
 import { type Request, type Response } from "express";
-import { getGame, updateFields } from "../models/game";
+import { getGame, updateFields } from "../database/game";
 import { Chess } from "chess.js";
 import {
   BaseApiError,

@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
-import { getUserById } from "../models/user";
-import { getUsers } from "../models/user";
+import { getUserById } from "../database/user";
+import { getUsers } from "../database/user";
 import dotenv from "dotenv";
 import { BaseApiError } from "../errors/ApiErrors";
 

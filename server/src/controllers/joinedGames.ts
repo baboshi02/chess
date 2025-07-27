@@ -1,5 +1,5 @@
 import { type Request, type Response } from "express";
-import { getJoinedGames } from "../models/game";
+import { getJoinedGames } from "../database/game";
 
 const joinedGamesController = async (req: Request, res: Response) => {
   const { userId } = req as any;

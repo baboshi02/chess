@@ -1,4 +1,5 @@
-import { createUser, userExists, UserInterface } from "../models/user";
+import { createUser, userExists } from "../database/user";
+import { UserInterface } from "../interfaces/user";
 import { Request, Response } from "express";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";

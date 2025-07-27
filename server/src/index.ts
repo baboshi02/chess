@@ -4,15 +4,13 @@ import dotenv from "dotenv";
 import socketHandler from "./sockets/socketHandlers";
 import connectDatabase from "./database";
 import connectApp from "./app";
-//TODO: Wrap all database methods in functions
-//TODO: Make sure that when a user creates a game or is in a game to not be able to join game
-//TODO: Make all code modular
-//TODO: Implement tests
-//TODO: Implement rooms becaues currently the socket emits to everyone
-//TODO: Implement tests
 //TODO: Implement stockfish with different levels
 //TODO: Implement puzzles
 //TODO: Fix Schema by applying game id to be the actual id
+//TODO: Implement password hashing algorithm
+//TODO: Fix response  of enpoints so that when user expects a response he gets it directly not wrapped in an object
+//TODO: Fix response  of endpoints that have messages to return type {message:"message"} s
+//TODO: utilize process env more effieciently
 
 dotenv.config();
 //database connection

@@ -1,11 +1,11 @@
 import createApp from "../app";
 import request from "supertest";
 import authenticationMiddleWare from "../middleware/authentication";
-import { getGame } from "../models/game";
+import { getGame } from "../database/game";
 import { DEFAULT_POSITION } from "chess.js";
 
 jest.mock("../middleware/authentication");
-jest.mock("../models/game");
+jest.mock("../database/game");
 
 describe("Testing POST /games/:gameId/move", () => {
   const user1 = { id: "1", name: "Ahmed" };

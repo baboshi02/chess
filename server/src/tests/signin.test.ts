@@ -1,9 +1,9 @@
 import {} from "jest";
 import createApp from "../app";
-import { createUser, userExists } from "../models/user";
+import { createUser, userExists } from "../database/user";
 import request from "supertest";
 
-jest.mock("../models/user");
+jest.mock("../database/user");
 describe("POST /signin", () => {
   const app = createApp();
   const example_payload = {
