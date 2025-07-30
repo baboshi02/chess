@@ -1,7 +1,7 @@
-import { getUser } from "../database/user";
+import { getUser } from "../services/user.services";
 import request from "supertest";
 import createApp from "../app";
-jest.mock("../database/user");
+jest.mock("../services/user.services");
 
 describe("POST /login", () => {
   const app = createApp();

@@ -1,5 +1,5 @@
 import { type Request, type Response } from "express";
-import { getGame } from "../database/game";
+import { getGame } from "../services/game.services";
 const chessPositionController = async (req: Request, res: Response) => {
   try {
     const { gameId } = req.params;

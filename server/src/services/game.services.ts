@@ -2,11 +2,8 @@ import { UpdateQuery } from "mongoose";
 import { GameModel } from "../models/game";
 import { GameInterface } from "../interfaces/game";
 
-export const createGame = async (
-  userId: string,
-  gameId: Partial<GameInterface>,
-) => {
-  await GameModel.create({ player1: userId, gameId });
+export const createGame = async (userId: string) => {
+  await GameModel.create({ player1: userId });
 };
 export const isInGame = async (userId: string) => {
   const inGame = await GameModel.exists({
@@ -20,7 +17,7 @@ export const getAllGames = async () => {
   return await GameModel.find({});
 };
 export const getGame = async (gameId: string, options?: string) => {
-  const game = await GameModel.findOne({ gameId }, options);
+  const game = await GameModel.findOne({ _id: gameId }, options);
   return game;
 };
 export const getAvailableGames = async (userId: string) => {

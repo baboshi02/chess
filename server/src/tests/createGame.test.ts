@@ -1,9 +1,9 @@
-import { isInGame } from "../database/game";
+import { isInGame } from "../services/game.services";
 import authenticationMiddleWare from "../middleware/authentication";
 import createApp from "../app";
 import request from "supertest";
 
-jest.mock("../database/game");
+jest.mock("../services/user.service");
 jest.mock("../middleware/authentication");
 describe("Post /games", () => {
   const app = createApp();

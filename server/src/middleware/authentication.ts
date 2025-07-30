@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import dotenv from "dotenv";
 import jwt, { JwtPayload } from "jsonwebtoken";
-import { getUserById } from "../database/user";
+import { getUserById } from "../services/user.services";
 
 //TODO: fix user state
 dotenv.config();

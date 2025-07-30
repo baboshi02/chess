@@ -5,9 +5,9 @@ import {
   getAllGames,
   getAvailableGames,
   getJoinedGames,
-} from "../database/game";
+} from "../services/game.services";
 
-jest.mock("../database/game");
+jest.mock("../services/game.services");
 jest.mock("../middleware/authentication", () => ({
   __esModule: true,
   default: jest.fn((req, res, next) => {

@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { getGame, updateFields, isInGame } from "../database/game";
+import { getGame, updateFields, isInGame } from "../services/game.services";
 import {
   BaseApiError,
   GameNotFoundError,
