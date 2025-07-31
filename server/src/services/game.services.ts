@@ -2,7 +2,8 @@ import { FilterQuery, QuerySelector, Types, UpdateQuery } from "mongoose";
 import { GameModel } from "../models/game";
 import { GameInterface, Result, Status } from "../interfaces/game";
 import { GameNotFoundError } from "../errors/ApiErrors";
-import { Chess } from "chess.js";
+import { Chess, Color } from "chess.js";
+import { UserInterface } from "../interfaces/user";
 
 /**Create a game for the playerId provided
  *@param playerId id of player
@@ -55,7 +56,7 @@ export const isInGame = async (playerId: string, gameId?: string) => {
       $or: [{ player1: playerId }, { player2: playerId }],
     });
   }
-  return userInGame;
+  return Boolean(userInGame);
 };
 
 /**Returns all games
@@ -69,8 +70,8 @@ export const getAllGames = async () => {
  *@param gameId id of game you want to get
  *@returns game
  */
-export const getGame = async (gameId: string) => {
-  return await GameModel.findById(gameId);
+export const getGame = async (gameId: string, projection?: string) => {
+  return await GameModel.findById(gameId, projection);
 };
 
 /**Get all available games for you to join
@@ -85,6 +86,17 @@ export const getAvailableGames = async (playerId: string) => {
   return GameModel.find(Query);
 };
 
+/**Get all joined games of you
+ * @param playerId id of player to get games for
+ *@returns games available for playerId
+ */
+export const getJoinedGames = async (playerId: string) => {
+  const Query: FilterQuery<GameInterface> = {
+    status: Status.InProgress,
+    $or: [{ player1: playerId, player2: playerId }],
+  };
+  return GameModel.find(Query);
+};
 /**Get past games of user
  *@param playerId id of player
  *@returns Game found
@@ -116,7 +128,7 @@ export const finishGame = async (gameId: string, result: Result) => {
 export const makeMove = async (gameId: string, move: string) => {
   const game = await getGame(gameId);
   if (!game) return null;
-  const { fen, moves, playerTurn, player1, player2 } = game;
+  const { fen, moves } = game;
   const chessGame = new Chess(fen);
   chessGame.move(move);
   const updatedFen = chessGame.fen();
@@ -124,14 +136,37 @@ export const makeMove = async (gameId: string, move: string) => {
     fen: updatedFen,
     moves: [...moves, move],
   };
-  if (playerTurn.equals(player1)) {
-    UpdateFields.playerTurn = player2;
-  } else if (playerTurn.equals(player2)) {
-    UpdateFields.playerTurn = player1;
-  }
   await game.updateOne(UpdateFields);
 };
 
+/**Toggles player turn between player1 and player2
+ *@param gameId id of game to toglle
+ *
+ */
+export const toggleTurns = async (gameId: string) => {
+  const game = await getGame(gameId);
+  if (!game) return null;
+  const updateFields: UpdateQuery<UserInterface> = {};
+  const { player1, player2, playerTurn } = game;
+  if (playerTurn.equals(player1)) {
+    updateFields.playerTurn = player2;
+  } else if (playerTurn.equals(player2)) {
+    updateFields.playerTurn = player1;
+  }
+  await game.updateOne(updateFields);
+};
+
+/**Given game id check wether game is over
+ * @param gameId id of game you want to check
+ * @returns boolean of wether game is checkmate or not
+ */
+export const isGameOver = async (gameId: string): Promise<boolean | null> => {
+  const game = await getGame(gameId);
+  if (!game) return null;
+  const { fen } = game;
+  const chessGame = new Chess(fen);
+  return chessGame.isGameOver();
+};
 /**Given game id check wether game is checkmate
  * @param gameId id of game you want to check
  * @returns boolean of wether game is checkmate or not
@@ -173,4 +208,12 @@ export const isUserTurn = async (
   const game = await GameModel.exists(query);
   if (!game) return false;
   return true;
+};
+
+export const Turn = async (gameId: string): Promise<Color | null> => {
+  const game = await getGame(gameId);
+  if (!game) return null;
+  const { fen } = game;
+  const chessGame = new Chess(fen);
+  return chessGame.turn();
 };

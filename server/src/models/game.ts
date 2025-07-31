@@ -1,13 +1,13 @@
 import { DEFAULT_POSITION } from "chess.js";
 import { Schema, model, Types } from "mongoose";
-import { GameInterface, Status } from "../interfaces/game";
+import { GameInterface, Result, Status } from "../interfaces/game";
 import { UserModel } from "./user";
 
 const GameSchema = new Schema<GameInterface>(
   {
-    player1: { type: Types.ObjectId, ref: UserModel, required: true },
-    player2: { type: Types.ObjectId, ref: UserModel },
-    playerTurn: { type: Types.ObjectId, ref: UserModel },
+    player1: { type: Schema.Types.ObjectId, ref: UserModel, required: true },
+    player2: { type: Schema.Types.ObjectId, ref: UserModel, default: null },
+    playerTurn: { type: Schema.Types.ObjectId, ref: UserModel },
     status: {
       type: String,
       enum: Object.values(Status),
@@ -15,6 +15,7 @@ const GameSchema = new Schema<GameInterface>(
     },
     moves: { type: [String] },
     fen: { type: String, default: DEFAULT_POSITION },
+    result: { type: String, enum: Object.values(Result), default: null },
   },
   { timestamps: true },
 );

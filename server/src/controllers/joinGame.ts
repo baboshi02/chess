@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { getGame, updateFields, isInGame } from "../services/game.services";
+import { getGame, isInGame, joinGame } from "../services/game.services";
 import {
   BaseApiError,
   GameNotFoundError,
@@ -21,7 +21,7 @@ const joinGameController = async (req: Request, res: Response) => {
     if (!game) {
       throw new GameNotFoundError();
     }
-    await updateFields(gameId, { player2: userId, isBegun: true });
+    await joinGame(gameId, userId);
     res.status(200).json({ message: "You joined game with id: " + gameId });
   } catch (error) {
     if (error instanceof BaseApiError) {

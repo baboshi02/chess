@@ -1,38 +1,60 @@
 import { type Request, type Response } from "express";
-import { getGame, updateFields } from "../services/game.services";
-import { Chess } from "chess.js";
+import {
+  finishGame,
+  getGame,
+  isCheckmate,
+  isDraw,
+  isGameOver,
+  isInGame,
+  makeMove,
+  Turn,
+} from "../services/game.services";
 import {
   BaseApiError,
-  GameNotFoundError,
-  GameOverError,
   InvalidBodyError,
   InvalidRequestParameter,
+  UserAlreadyInGameError,
 } from "../errors/ApiErrors";
+import { Result } from "../interfaces/game";
 
 const moveController = async (req: Request, res: Response) => {
   try {
     if (!req.params) throw new InvalidRequestParameter();
-    if (!req.body) throw new InvalidBodyError("Provid {move:'move'} in body");
-    if (!req.body.move)
-      throw new InvalidBodyError("Provid {move:'move'} in body");
+    if (!req.body) throw new InvalidBodyError();
+    if (!req.body.move) throw new InvalidBodyError();
     const { gameId } = req.params;
     const { move } = req.body;
-    const io = req.app.get("io");
-    const gameFound = await getGame(gameId);
-    if (!gameFound) throw new GameNotFoundError();
-    const game = new Chess(gameFound.fen);
-    if (game.isGameOver()) throw new GameOverError();
-    game.move(move);
-    const fen = game.fen();
-    io.emit("move", fen);
-    await updateFields(gameId, { $set: { fen } });
-    if (game.isGameOver()) {
-      io.emit("game_over");
-      await gameFound.updateOne({ $set: { isFinished: true } });
-      res.status(200).json({ message: "Game over" });
-      return;
+    const { userId } = req as any;
+    const inGame = await isInGame(userId, gameId);
+    if (!inGame) throw new UserAlreadyInGameError();
+    await makeMove(gameId, move);
+    const gameOver = await isGameOver(gameId);
+    if (gameOver) {
+      const checkmate = await isCheckmate(gameId);
+      if (checkmate) {
+        const turn = await Turn(gameId);
+        // If turn is w "white" that means black won and vice versa
+        let message;
+        if (turn === "w") {
+          await finishGame(gameId, Result.BlackWon);
+          message = "white won";
+        } else if (turn == "b") {
+          await finishGame(gameId, Result.WhiteWon);
+          message = "black won";
+        }
+        res.status(200).json({ message });
+        return;
+      }
+      const draw = await isDraw(gameId);
+      if (draw) {
+        await finishGame(gameId, Result.Draw);
+        res.status(200).json({ message: "draw" });
+        return;
+      }
     }
-    res.status(200).json({ message: "move successfull" });
+    const updatedGame = await getGame(gameId);
+    const { fen } = updatedGame!;
+    res.status(200).json({ fen });
   } catch (error: any) {
     if (error instanceof BaseApiError) {
       res.status(error.statusCode).json({ message: error.message });
