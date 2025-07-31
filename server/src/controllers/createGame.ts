@@ -1,5 +1,4 @@
 import { Request, Response } from "express";
-import { v4 as uuidv4 } from "uuid";
 import { createGame, isInGame } from "../services/game.services";
 
 class PlayerInGameError extends Error {
@@ -14,8 +13,8 @@ const createGameController = async (req: Request, res: Response) => {
     if (inGame) {
       throw new PlayerInGameError();
     }
-    await createGame(userId);
-    res.status(201).json({ gameId });
+    const createdGame = await createGame(userId);
+    res.status(201).json(createdGame._id);
   } catch (e) {
     if (e instanceof PlayerInGameError) {
       res.status(409).json({ message: "User is already in game" });

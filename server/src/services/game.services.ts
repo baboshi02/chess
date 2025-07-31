@@ -1,48 +1,176 @@
-import { UpdateQuery } from "mongoose";
+import { FilterQuery, QuerySelector, Types, UpdateQuery } from "mongoose";
 import { GameModel } from "../models/game";
-import { GameInterface } from "../interfaces/game";
+import { GameInterface, Result, Status } from "../interfaces/game";
+import { GameNotFoundError } from "../errors/ApiErrors";
+import { Chess } from "chess.js";
 
-export const createGame = async (userId: string) => {
-  await GameModel.create({ player1: userId });
+/**Create a game for the playerId provided
+ *@param playerId id of player
+ *@returns game created
+ */
+export const createGame = async (playerId: string) => {
+  return await GameModel.create({ player1: playerId });
 };
-export const isInGame = async (userId: string) => {
-  const inGame = await GameModel.exists({
-    $or: [{ player1: userId }, { player2: userId }],
-    isBegun: true,
-    isFinished: false,
-  });
-  return Boolean(inGame);
+
+/**Join a game
+ *@param gameId id of game you want to join
+ *@param userId id of user wants to join the game
+ */
+export const joinGame = async (gameId: string, userId: string) => {
+  const game = await GameModel.findById(gameId);
+  const player2ObjectId = new Types.ObjectId(userId);
+  if (!game) throw new GameNotFoundError();
+  const updateFields: UpdateQuery<GameInterface> = {
+    player2: player2ObjectId,
+    status: Status.InProgress,
+  };
+  //50 percent to get each color
+  if (Math.random() < 0.5) {
+    updateFields.playerWhite = game.player1;
+    updateFields.playerBlack = player2ObjectId;
+  } else {
+    updateFields.playerBlack = game.player1;
+    updateFields.playerWhite = player2ObjectId;
+  }
+  console.log(updateFields);
+  return await game.updateOne(updateFields);
 };
+
+/**Check if user is in game.
+ *@param playerId of the user you want to search for.
+ *@param gameId optional to check if user is in specific game.
+ *@returns boolean endicating if user is in game or not.
+ */
+export const isInGame = async (playerId: string, gameId?: string) => {
+  let userInGame;
+  if (gameId !== undefined) {
+    userInGame = await GameModel.exists({
+      _id: gameId,
+      status: Status.Pending,
+      $or: [{ player1: playerId }, { player2: playerId }],
+    });
+  } else {
+    userInGame = await GameModel.exists({
+      status: Status.Pending,
+      $or: [{ player1: playerId }, { player2: playerId }],
+    });
+  }
+  return userInGame;
+};
+
+/**Returns all games
+ *@returns games
+ */
 export const getAllGames = async () => {
-  return await GameModel.find({});
+  return await GameModel.find();
 };
-export const getGame = async (gameId: string, options?: string) => {
-  const game = await GameModel.findOne({ _id: gameId }, options);
-  return game;
+
+/**Return a specific game
+ *@param gameId id of game you want to get
+ *@returns game
+ */
+export const getGame = async (gameId: string) => {
+  return await GameModel.findById(gameId);
 };
-export const getAvailableGames = async (userId: string) => {
-  const games = await GameModel.find({
-    isFinished: false,
-    isBegun: false,
-    player1: { $ne: userId },
-  });
-  return games;
+
+/**Get all available games for you to join
+ * @param playerId id of player to get games for
+ *@returns games available for playerId
+ */
+export const getAvailableGames = async (playerId: string) => {
+  const Query: FilterQuery<GameInterface> = {
+    status: Status.Pending,
+    $nor: [{ player1: playerId, player2: playerId }],
+  };
+  return GameModel.find(Query);
 };
-export const updateFields = async (
+
+/**Get past games of user
+ *@param playerId id of player
+ *@returns Game found
+ */
+export const getPastGames = async (playerId: string) => {
+  const Query: FilterQuery<GameInterface> = {
+    status: Status.Finished,
+    $or: [{ player1: playerId }, { player2: playerId }],
+  };
+  return GameModel.find(Query);
+};
+
+/** finsih a current game
+ * @param gameId id of game you want to finish
+ * @param result result of game you want from enumerator Result
+ */
+export const finishGame = async (gameId: string, result: Result) => {
+  const game = await getGame(gameId);
+  if (!game) return null;
+  await game.updateOne({ result, status: Status.Finished });
+};
+
+/**Make move and validate if move is invalid
+ * @param gameId id of the game you want to move
+ * @param move move you want to make as a string
+ * @throws Error if move is invalid
+ * It changes turn inside the function
+ */
+export const makeMove = async (gameId: string, move: string) => {
+  const game = await getGame(gameId);
+  if (!game) return null;
+  const { fen, moves, playerTurn, player1, player2 } = game;
+  const chessGame = new Chess(fen);
+  chessGame.move(move);
+  const updatedFen = chessGame.fen();
+  const UpdateFields: UpdateQuery<GameInterface> = {
+    fen: updatedFen,
+    moves: [...moves, move],
+  };
+  if (playerTurn.equals(player1)) {
+    UpdateFields.playerTurn = player2;
+  } else if (playerTurn.equals(player2)) {
+    UpdateFields.playerTurn = player1;
+  }
+  await game.updateOne(UpdateFields);
+};
+
+/**Given game id check wether game is checkmate
+ * @param gameId id of game you want to check
+ * @returns boolean of wether game is checkmate or not
+ */
+export const isCheckmate = async (gameId: string): Promise<boolean | null> => {
+  const game = await getGame(gameId);
+  if (!game) return null;
+  const { fen } = game;
+  const chessGame = new Chess(fen);
+  return chessGame.isCheckmate();
+};
+/**Given game id check wether game is draw
+ * @param gameId id of game you want to check
+ * @returns boolean of wether game is drawn
+ */
+export const isDraw = async (gameId: string): Promise<boolean | null> => {
+  const game = await getGame(gameId);
+  if (!game) return null;
+  const { fen } = game;
+  const chessGame = new Chess(fen);
+  return chessGame.isDraw();
+};
+
+/**Given gameId and playerId checks wether it is the player's turn
+ *@param gameId gameId of game you want to check
+ *@param playerId playerId of player you want to check
+ *@returns Boolan of wether the user is in game or not
+ */
+export const isUserTurn = async (
   gameId: string,
-  update: UpdateQuery<GameInterface>,
-) => {
-  await GameModel.updateOne({ gameId }, update);
-};
-export const getJoinedGames = async (userId: string) => {
-  const joinedGames = await GameModel.find({
-    $and: [
-      { $or: [{ player1: userId }, { player2: userId }] },
-      { isBegun: true, isFinished: false },
-    ],
-  });
-  return joinedGames;
-};
-export const finishGame = async (gameId: string) => {
-  await GameModel.updateOne({ gameId }, { isFinished: true });
+  playerId: string,
+): Promise<boolean> => {
+  const query: FilterQuery<GameInterface> = {
+    _id: gameId,
+    status: Status.InProgress,
+    $or: [{ player1: playerId }, { player2: playerId }],
+    playerTurn: playerId,
+  };
+  const game = await GameModel.exists(query);
+  if (!game) return false;
+  return true;
 };

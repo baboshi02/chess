@@ -1,14 +1,14 @@
-import createApp from "../app";
+import createApp from "../../app";
 import request from "supertest";
-import authenticationMiddleWare from "../middleware/authentication";
+import authenticationMiddleWare from "../../middleware/authentication";
 import {
   getAllGames,
   getAvailableGames,
   getJoinedGames,
-} from "../services/game.services";
+} from "../../services/game.services";
 
-jest.mock("../services/game.services");
-jest.mock("../middleware/authentication", () => ({
+jest.mock("../../services/game.services");
+jest.mock("../../middleware/authentication", () => ({
   __esModule: true,
   default: jest.fn((req, res, next) => {
     (req as any).userId = "1";

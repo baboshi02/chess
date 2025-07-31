@@ -1,10 +1,10 @@
-import authenticationMiddleWare from "../middleware/authentication";
+import authenticationMiddleWare from "../../middleware/authentication";
 import request from "supertest";
-import createApp from "../app";
-import { getGame, isInGame } from "../services/game.services";
+import createApp from "../../app";
+import { getGame, isInGame } from "../../services/game.services";
 
-jest.mock("../middleware/authentication");
-jest.mock("../services/game.services");
+jest.mock("../../middleware/authentication");
+jest.mock("../../services/game.services");
 
 describe("Post /game/:gameId/join", () => {
   const app = createApp();

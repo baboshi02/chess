@@ -13,6 +13,7 @@ const GameSchema = new Schema<GameInterface>(
       enum: Object.values(Status),
       default: Status.Pending,
     },
+    moves: { type: [String] },
     fen: { type: String, default: DEFAULT_POSITION },
   },
   { timestamps: true },
