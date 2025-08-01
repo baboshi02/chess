@@ -10,4 +10,5 @@ export const ROUTES = {
   SIGNIN: "/signin",
   LOGIN: "/login",
   WILDCARD: "/*",
+  CUSTOMBOARD: "/custom",
 };

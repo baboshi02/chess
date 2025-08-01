@@ -11,10 +11,11 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import axios, { isAxiosError } from "axios";
+import type User from "../interfaces/user";
 
 const SignIn = () => {
   const [message, setMessage] = useState<string>();
-  const { setIsAuthenticated } = useContext(UserContext)!;
+  const { setIsAuthenticated, setUser } = useContext(UserContext)!;
   const navigate = useNavigate();
   const {
     register,
@@ -28,7 +29,9 @@ const SignIn = () => {
         withCredentials: true,
       });
       if (res.status === 201) {
+        const res = await axios.get<User>("/api/users/me");
         setIsAuthenticated(true);
+        setUser(res.data);
         navigate("/");
         setMessage("");
       }

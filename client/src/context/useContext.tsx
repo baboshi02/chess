@@ -6,19 +6,21 @@ import {
   type SetStateAction,
   type ReactNode, // Import ReactNode for more flexible children type
 } from "react";
-import type User from "../interfaces/user";
+import type { UserInterface as User } from "../interfaces/user";
 import axios from "axios";
 
 interface UserContextInterface {
   user: User | null;
   isAuthenticated: boolean;
   setIsAuthenticated: Dispatch<SetStateAction<boolean>>;
+  setUser: Dispatch<SetStateAction<User>>;
 }
 
 export const UserContext = createContext<UserContextInterface>({
   user: null,
   isAuthenticated: false,
   setIsAuthenticated: () => {},
+  setUser: () => {},
 });
 
 const UserContextProvider = ({ children }: { children: ReactNode }) => {
@@ -45,7 +47,7 @@ const UserContextProvider = ({ children }: { children: ReactNode }) => {
     checkAuthenticationAndFetchUser();
   }, []);
 
-  const value = { user, isAuthenticated, setIsAuthenticated };
+  const value = { user, isAuthenticated, setIsAuthenticated, setUser };
 
   if (isLoading) {
     return <div>Loading authentication...</div>;

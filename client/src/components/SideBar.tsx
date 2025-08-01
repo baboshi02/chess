@@ -4,6 +4,7 @@ import { useLocation } from "react-router";
 import { UserContext } from "../context/useContext";
 import axios, { isAxiosError } from "axios";
 import socket from "../socket/socket";
+import { ROUTES } from "../constants/routes";
 
 interface Game {
   name: string;
@@ -39,8 +40,8 @@ const SideBar = () => {
     { name: "Single Player", url: "/single-player" },
     { name: "Multiplayer", url: "/multiplayer" },
     // { name: "Create Game", url: "/create_game" },
-    // { name: "Available Games ", url: "/available_games" },
-    // { name: "Puzzles", url: "/puzzles" },
+    { name: "Available Games ", url: "/available_games" },
+    { name: "custom", url: ROUTES.CUSTOMBOARD },
     { name: "Current Games", url: "/current-games" },
   ];
   const onLogout = async () => {
@@ -69,7 +70,7 @@ const SideBar = () => {
         </Link>
       ))}
       <div className="mt-auto">
-        {user && <p>Hello {user.firstName}</p>}
+        {user && <p>Hello {user.userName}</p>}
         <button
           onClick={onLogout}
           className="hover:outline outline-[#303030] hover:cursor-pointer p-1 w-full "

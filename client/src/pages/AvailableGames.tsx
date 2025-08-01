@@ -1,13 +1,14 @@
 import axios from "axios";
 import { useQuery } from "@tanstack/react-query";
 import GameCard from "../components/GameCard";
+import type GameInterface from "../interfaces/game";
 
 const AvailableGames = () => {
   const {
     data: games,
     isLoading,
     isError,
-  } = useQuery({
+  } = useQuery<GameInterface[]>({
     queryKey: ["game"],
     queryFn: async () => {
       const res = await axios.get("/api/games/available", {
@@ -23,8 +24,8 @@ const AvailableGames = () => {
     <div className="h-screen flex-col overflow-y-scroll   p-2">
       <h1>Available games</h1>
       <div className="sm:grid sm:grid-cols-2 md:grid-cols-3  lg:grid-cols-4  gap-2">
-        {games.map(({ player1, gameId }) => (
-          <GameCard player1={player1} gameId={gameId} action="join" />
+        {games?.map(({ player1, _id }) => (
+          <GameCard player1={player1} gameId={_id} action="join" />
         ))}
       </div>
     </div>

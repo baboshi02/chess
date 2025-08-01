@@ -13,6 +13,7 @@ import MultiplayerChessBoard from "../pages/MultiplayerChessBoard";
 import SinglePlayerChessBoard from "../pages/singlePlayer";
 import Puzzles from "./Puzzles";
 import Index from "./Index";
+import CustomBoard from "./CustomBoard";
 const AppRoutes = () => {
   return (
     <Routes>
@@ -34,6 +35,7 @@ const AppRoutes = () => {
       <Route path={ROUTES.SIGNIN} element={<SignIn />} />
       <Route path={ROUTES.LOGIN} element={<LogIn />} />
       <Route path={ROUTES.WILDCARD} element={<NotFound />} />
+      <Route path={ROUTES.CUSTOMBOARD} element={<CustomBoard />} />
     </Routes>
   );
 };

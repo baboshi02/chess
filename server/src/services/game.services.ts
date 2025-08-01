@@ -33,6 +33,7 @@ export const joinGame = async (gameId: string, userId: string) => {
     updateFields.playerBlack = game.player1;
     updateFields.playerWhite = player2ObjectId;
   }
+  updateFields.playerTurn = updateFields.playerWhite;
   console.log(updateFields);
   return await game.updateOne(updateFields);
 };
@@ -47,12 +48,12 @@ export const isInGame = async (playerId: string, gameId?: string) => {
   if (gameId !== undefined) {
     userInGame = await GameModel.exists({
       _id: gameId,
-      status: Status.Pending,
+      status: Status.InProgress,
       $or: [{ player1: playerId }, { player2: playerId }],
     });
   } else {
     userInGame = await GameModel.exists({
-      status: Status.Pending,
+      status: Status.InProgress,
       $or: [{ player1: playerId }, { player2: playerId }],
     });
   }
@@ -131,12 +132,16 @@ export const makeMove = async (gameId: string, move: string) => {
   const { fen, moves } = game;
   const chessGame = new Chess(fen);
   chessGame.move(move);
+  const chessGameHistory = chessGame.history();
+  const lastMoveIndex =  chessGameHistory.length - 1;
+  const lastMove = chessGameHistory[lastMoveIndex];
   const updatedFen = chessGame.fen();
   const UpdateFields: UpdateQuery<GameInterface> = {
     fen: updatedFen,
-    moves: [...moves, move],
+    moves: [...moves, lastMove],
   };
   await game.updateOne(UpdateFields);
+  return lastMove
 };
 
 /**Toggles player turn between player1 and player2
@@ -147,11 +152,11 @@ export const toggleTurns = async (gameId: string) => {
   const game = await getGame(gameId);
   if (!game) return null;
   const updateFields: UpdateQuery<UserInterface> = {};
-  const { player1, player2, playerTurn } = game;
-  if (playerTurn.equals(player1)) {
-    updateFields.playerTurn = player2;
-  } else if (playerTurn.equals(player2)) {
-    updateFields.playerTurn = player1;
+  const { playerWhite, playerBlack, playerTurn } = game;
+  if (playerTurn.equals(playerWhite) ) {
+    updateFields.playerTurn = playerBlack;
+  } else if (playerTurn.equals(playerBlack) ) {
+    updateFields.playerTurn = playerWhite;
   }
   await game.updateOne(updateFields);
 };

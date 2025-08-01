@@ -43,3 +43,17 @@ export class UserNotFound extends BaseApiError {
     super(404, message);
   }
 }
+
+export class NotUserTurn extends BaseApiError {
+  constructor() {
+    const message = "Not user turn";
+    super(400, message);
+  }
+}
+
+export class UserExistsError extends BaseApiError {
+  constructor() {
+    const message = "User already exists";
+    super(400, message);
+  }
+}

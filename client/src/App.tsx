@@ -2,6 +2,8 @@ import { Navigate, Outlet } from "react-router";
 import SideBar from "./components/SideBar";
 import { useContext } from "react";
 import { UserContext } from "./context/useContext";
+//TODO: Fix bug that user doesn't change when logging out and in'
+//TODO: Fix screen is not full, change chess size to be dynamic
 const App = () => {
   const { isAuthenticated } = useContext(UserContext);
   if (isAuthenticated === false) return <Navigate to="/login" />;

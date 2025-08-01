@@ -37,7 +37,7 @@ const loginController = async (req: Request, res: Response) => {
         sameSite: "strict",
         secure: false,
       })
-      .json({ message: "Logged in successfully", user });
+      .json(user);
   } catch (error) {
     if (error instanceof FieldsError) {
       res.status(400).json({ message: "email or password wrong" });

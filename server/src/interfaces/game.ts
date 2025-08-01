@@ -10,6 +10,7 @@ export enum Result {
   BlackWon = "black_won",
   Draw = "draw",
 }
+
 export interface GameInterface extends Document {
   _id: Types.ObjectId;
   player1: Types.ObjectId;

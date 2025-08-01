@@ -8,9 +8,10 @@ import { Input } from "../components/Input";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { logInSchema, type logInData } from "../interfaces/schemas/loginSchema";
-import axios from "axios";
+import axios, { isAxiosError } from "axios";
+import type User from "../interfaces/user";
 const LogIn = () => {
-  const { setIsAuthenticated } = useContext(UserContext)!;
+  const { setIsAuthenticated, setUser } = useContext(UserContext)!;
   const [message, setMessage] = useState<string>();
   const navigate = useNavigate();
   const {
@@ -24,15 +25,26 @@ const LogIn = () => {
         withCredentials: true,
         headers: { "Content-Type": "application/json" },
       });
+      const res = await axios.get<User>("/api/users/me");
       setIsAuthenticated(true);
+      setUser(res.data);
       navigate("/");
     } catch (err: any) {
+      if (isAxiosError(err)) {
+        console.error("Axios error: ", err.message);
+        console.error("Status: ", err.response?.status);
+        console.error("Data: ", err.response?.data);
+        err.response?.status == 500
+          ? setMessage("Error Connecting to server")
+          : err.response?.data.message
+            ? setMessage(err.response?.data.message)
+            : setMessage(err.message);
+        return;
+      }
       console.error(err);
-      err.message && setMessage(err.message);
+      err.message && setMessage("unknown error occured");
     }
   };
-  errors.email && setMessage(errors.email.message);
-  errors.password && setMessage(errors.password.message);
   return (
     <div className="h-screen bg-[#212121] flex flex-col justify-center items-center">
       <form
@@ -51,6 +63,13 @@ const LogIn = () => {
         />
         <RedSubmitButton>Submit</RedSubmitButton>
         {message && <ErrorMessage>{message}</ErrorMessage>}
+        {errors.email ? (
+          <ErrorMessage>{errors.email.message}</ErrorMessage>
+        ) : (
+          errors.password && (
+            <ErrorMessage>{errors.password.message}</ErrorMessage>
+          )
+        )}
         <Link to={"/signin"}>Create account</Link>
       </form>
     </div>

@@ -7,10 +7,10 @@ const MultiplayerIndex = () => {
   const navigate = useNavigate();
   const handleCreateGame = async () => {
     try {
-      const res = await axios.post("/api/games", undefined, {
+      const res = await axios.post<string>("/api/games", undefined, {
         withCredentials: true,
       });
-      const { gameId } = res.data;
+      const gameId = res.data;
       //I am emitting create_game with game id to join socket room
       socket.emit("create_game", gameId);
       navigate("/multiplayer/create-game");

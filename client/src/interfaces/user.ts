@@ -1,6 +1,7 @@
-export default interface User {
-  firstName: string;
-  lastName: string;
+export interface UserInterface extends Document {
+  _id: string;
+  userName: string;
+  password: string;
   email: string;
-  [key: string]: any;
+  createdAt: string;
 }
