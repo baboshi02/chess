@@ -6,11 +6,10 @@ import connectDatabase from "./database";
 import connectApp from "./app";
 //TODO: Implement stockfish with different levels
 //TODO: Implement puzzles
-//TODO: Fix Schema by applying game id to be the actual id
 //TODO: Implement password hashing algorithm
-//TODO: Fix response  of enpoints so that when user expects a response he gets it directly not wrapped in an object
-//TODO: Fix response  of endpoints that have messages to return type {message:"message"} s
 //TODO: utilize process env more effieciently
+//TODO: Make user to only be able to get into one game if he chooses to make another game then the first one should be counted as resigned
+//TODO: Implement Basic Time Control
 
 dotenv.config();
 //database connection

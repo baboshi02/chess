@@ -4,16 +4,16 @@ import {
   useState,
   type Dispatch,
   type SetStateAction,
-  type ReactNode, // Import ReactNode for more flexible children type
+  type ReactNode,
 } from "react";
-import type { UserInterface as User } from "../interfaces/user";
+import type UserInterface from "../interfaces/user";
 import axios from "axios";
-
+//Migrate to react query
 interface UserContextInterface {
-  user: User | null;
+  user: UserInterface | null;
   isAuthenticated: boolean;
   setIsAuthenticated: Dispatch<SetStateAction<boolean>>;
-  setUser: Dispatch<SetStateAction<User>>;
+  setUser: Dispatch<SetStateAction<UserInterface | null>>;
 }
 
 export const UserContext = createContext<UserContextInterface>({
@@ -25,7 +25,7 @@ export const UserContext = createContext<UserContextInterface>({
 
 const UserContextProvider = ({ children }: { children: ReactNode }) => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<UserInterface | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {

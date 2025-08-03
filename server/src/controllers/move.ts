@@ -35,10 +35,10 @@ const moveController = async (req: Request, res: Response) => {
     const userTurn = await isUserTurn(gameId, userId);
     if (!userTurn) throw new NotUserTurn();
     await makeMove(gameId, move);
-    const gameOver = await isGameOver(gameId);
     await toggleTurns(gameId);
     const updatedGame = await getGame(gameId);
     const { fen } = updatedGame!;
+    const gameOver = await isGameOver(gameId);
     if (gameOver) {
       const checkmate = await isCheckmate(gameId);
       if (checkmate) {
@@ -52,7 +52,7 @@ const moveController = async (req: Request, res: Response) => {
           await finishGame(gameId, Result.WhiteWon);
           message = "white won";
         }
-        io.emit("move", fen);
+        io.to(gameId).emit("move", fen);
         io.to(gameId).emit("game_over", message);
         res.status(200).json({ message });
         return;

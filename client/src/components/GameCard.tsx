@@ -3,6 +3,7 @@ import socket from "../socket/socket";
 import axios from "axios";
 
 import chessimage from "../public/Chessboard.png";
+//Fix action
 interface Props {
   player1: string;
   gameId: string;

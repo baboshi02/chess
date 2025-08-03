@@ -1,30 +1,44 @@
 import { useState, type FormEvent } from "react";
-import { DEFAULT_POSITION } from "chess.js";
+import { Chess, DEFAULT_POSITION } from "chess.js";
 import { Button } from "./Button";
 import { Chessboard } from "react-chessboard";
 import { Input } from "./Input";
+//Change this into a page
 const CustomBoard = () => {
-  const [fen, setFen] = useState(DEFAULT_POSITION);
+  const [fen, setFen] = useState<string>(DEFAULT_POSITION);
   const [text, setText] = useState<string>("");
-  const handleSubmit = (e: FormEvent) => {
+  const [errorMessage, setErrorMessage] = useState<string | null>();
+  const handleReset = (e: FormEvent) => {
     e.preventDefault();
-    setFen(text);
+    setErrorMessage(null);
+    setFen("start");
     setText("");
   };
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    try {
+      //Validate that provided fen is correct
+      new Chess(text);
+      setFen(text);
+      setText("");
+    } catch {
+      setErrorMessage("Invalid FEN supplied");
+    }
+  };
   return (
-    <div className="h-screen bg-black">
+    <div>
       <Chessboard boardWidth={500} position={fen} />
       <form className="flex flex-col" onSubmit={handleSubmit}>
-        <Input onChange={(e) => setText(e.target.value)} value={text} />
-        <Button className="bg-gray-200" type="submit">
-          Submit
-        </Button>
-        <Button
-          onClick={() => setFen(DEFAULT_POSITION)}
-          className="bg-gray-200"
-        >
-          Reset
-        </Button>
+        <Input
+          onChange={(e) => setText(e.target.value)}
+          value={text}
+          placeholder="fen"
+          className="text-center"
+          required={false}
+        />
+        <Button type="submit">Submit</Button>
+        <Button onClick={handleReset}>Reset</Button>
+        {errorMessage && <p>{errorMessage}</p>}
       </form>
     </div>
   );

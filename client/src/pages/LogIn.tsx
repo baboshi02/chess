@@ -10,6 +10,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { logInSchema, type logInData } from "../interfaces/schemas/loginSchema";
 import axios, { isAxiosError } from "axios";
 import type User from "../interfaces/user";
+import { ROUTES } from "../constants/routes";
 const LogIn = () => {
   const { setIsAuthenticated, setUser } = useContext(UserContext)!;
   const [message, setMessage] = useState<string>();
@@ -28,7 +29,7 @@ const LogIn = () => {
       const res = await axios.get<User>("/api/users/me");
       setIsAuthenticated(true);
       setUser(res.data);
-      navigate("/");
+      navigate(ROUTES.HOME);
     } catch (err: any) {
       if (isAxiosError(err)) {
         console.error("Axios error: ", err.message);

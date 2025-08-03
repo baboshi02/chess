@@ -37,12 +37,10 @@ const SideBar = () => {
   const navigate = useNavigate();
   const { setIsAuthenticated } = useContext(UserContext)!;
   const Games: Game[] = [
-    { name: "Single Player", url: "/single-player" },
-    { name: "Multiplayer", url: "/multiplayer" },
-    // { name: "Create Game", url: "/create_game" },
-    { name: "Available Games ", url: "/available_games" },
-    { name: "custom", url: ROUTES.CUSTOMBOARD },
-    { name: "Current Games", url: "/current-games" },
+    { name: "Single Player", url: ROUTES.SINGLEPLAYER },
+    { name: "Multiplayer", url: ROUTES.MULTIPLAYER },
+    { name: "Current Games", url: ROUTES.CURRENT_GAMES },
+    { name: "Board Editor", url: ROUTES.CUSTOMBOARD },
   ];
   const onLogout = async () => {
     try {
@@ -50,7 +48,7 @@ const SideBar = () => {
         withCredentials: true,
       });
       setIsAuthenticated(false);
-      navigate("/login");
+      navigate(ROUTES.LOGIN);
     } catch (err) {
       if (isAxiosError(err)) {
         console.error(err.message);

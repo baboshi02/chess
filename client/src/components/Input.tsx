@@ -1,5 +1,6 @@
 import type { FC, InputHTMLAttributes } from "react";
 
+// Add all small components to one place
 export const Input: FC<InputHTMLAttributes<HTMLInputElement>> = ({
   ...rest
 }) => {

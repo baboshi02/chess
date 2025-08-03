@@ -14,6 +14,7 @@ import SinglePlayerChessBoard from "../pages/singlePlayer";
 import Puzzles from "./Puzzles";
 import Index from "./Index";
 import CustomBoard from "./CustomBoard";
+//extract this out to workspace folder
 const AppRoutes = () => {
   return (
     <Routes>
@@ -31,11 +32,11 @@ const AppRoutes = () => {
         </Route>
         <Route path={ROUTES.CURRENT_GAMES} element={<GamesJoined />} />
         <Route path={ROUTES.PUZZLES} element={<Puzzles />} />
+        <Route path={ROUTES.CUSTOMBOARD} element={<CustomBoard />} />
       </Route>
       <Route path={ROUTES.SIGNIN} element={<SignIn />} />
       <Route path={ROUTES.LOGIN} element={<LogIn />} />
       <Route path={ROUTES.WILDCARD} element={<NotFound />} />
-      <Route path={ROUTES.CUSTOMBOARD} element={<CustomBoard />} />
     </Routes>
   );
 };

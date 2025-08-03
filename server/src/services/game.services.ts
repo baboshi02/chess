@@ -92,11 +92,13 @@ export const getAvailableGames = async (playerId: string) => {
  *@returns games available for playerId
  */
 export const getJoinedGames = async (playerId: string) => {
+  const playerObjectId = new Types.ObjectId(playerId);
   const Query: FilterQuery<GameInterface> = {
     status: Status.InProgress,
-    $or: [{ player1: playerId, player2: playerId }],
+    $or: [{ player1: playerObjectId}, {player2: playerObjectId }],
   };
-  return GameModel.find(Query);
+  const games=  await GameModel.find(Query);
+  return games
 };
 /**Get past games of user
  *@param playerId id of player
@@ -133,7 +135,7 @@ export const makeMove = async (gameId: string, move: string) => {
   const chessGame = new Chess(fen);
   chessGame.move(move);
   const chessGameHistory = chessGame.history();
-  const lastMoveIndex =  chessGameHistory.length - 1;
+  const lastMoveIndex = chessGameHistory.length - 1;
   const lastMove = chessGameHistory[lastMoveIndex];
   const updatedFen = chessGame.fen();
   const UpdateFields: UpdateQuery<GameInterface> = {
@@ -141,7 +143,7 @@ export const makeMove = async (gameId: string, move: string) => {
     moves: [...moves, lastMove],
   };
   await game.updateOne(UpdateFields);
-  return lastMove
+  return lastMove;
 };
 
 /**Toggles player turn between player1 and player2
@@ -153,9 +155,9 @@ export const toggleTurns = async (gameId: string) => {
   if (!game) return null;
   const updateFields: UpdateQuery<UserInterface> = {};
   const { playerWhite, playerBlack, playerTurn } = game;
-  if (playerTurn.equals(playerWhite) ) {
+  if (playerTurn.equals(playerWhite)) {
     updateFields.playerTurn = playerBlack;
-  } else if (playerTurn.equals(playerBlack) ) {
+  } else if (playerTurn.equals(playerBlack)) {
     updateFields.playerTurn = playerWhite;
   }
   await game.updateOne(updateFields);

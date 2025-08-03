@@ -7,6 +7,7 @@ import axios from "axios";
 import type GameInterface from "../interfaces/game";
 import { UserContext } from "../context/useContext";
 //TODO: Change game joining and game creating logic to http in place of socket io
+//TODO: Refactor fetching datato react query
 const MultiplayerChessBoard = () => {
   const { user } = useContext(UserContext)!;
   const { gameId } = useParams();

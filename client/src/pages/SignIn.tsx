@@ -12,11 +12,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import axios, { isAxiosError } from "axios";
 import type User from "../interfaces/user";
+import { ROUTES } from "../constants/routes";
 
 const SignIn = () => {
+  const navigate = useNavigate();
   const [message, setMessage] = useState<string>();
   const { setIsAuthenticated, setUser } = useContext(UserContext)!;
-  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -32,7 +33,7 @@ const SignIn = () => {
         const res = await axios.get<User>("/api/users/me");
         setIsAuthenticated(true);
         setUser(res.data);
-        navigate("/");
+        navigate(ROUTES.HOME);
         setMessage("");
       }
     } catch (err) {
