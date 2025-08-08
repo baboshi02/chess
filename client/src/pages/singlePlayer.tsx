@@ -1,7 +1,7 @@
 import { type Square, Chess } from "chess.js";
-import ChessBoard from "../components/chessboard";
+import ChessBoard from "@src/components/chessboard";
 import { useRef, useState } from "react";
-import { Button } from "../components/Button";
+import { Button } from "@src/components/Button";
 
 const SinglePlayerChessBoard = () => {
   const chessRef = useRef(new Chess());

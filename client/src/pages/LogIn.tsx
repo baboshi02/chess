@@ -1,16 +1,19 @@
 import { useContext, useState } from "react";
 import { Link } from "react-router";
 import { useNavigate } from "react-router";
-import { UserContext } from "../context/useContext";
-import { ErrorMessage } from "../components/Message";
-import { RedSubmitButton } from "../components/Button";
-import { Input } from "../components/Input";
+import { UserContext } from "@src/context/useContext";
+import { ErrorMessage } from "@src/components/Message";
+import { RedSubmitButton } from "@src/components/Button";
+import { Input } from "@src/components/Input";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { logInSchema, type logInData } from "../interfaces/schemas/loginSchema";
+import {
+  logInSchema,
+  type logInData,
+} from "@src/interfaces/schemas/loginSchema";
 import axios, { isAxiosError } from "axios";
-import type User from "../interfaces/user";
-import { ROUTES } from "../constants/routes";
+import type User from "@src/interfaces/user";
+import { ROUTES } from "@src/routes/routes";
 const LogIn = () => {
   const { setIsAuthenticated, setUser } = useContext(UserContext)!;
   const [message, setMessage] = useState<string>();

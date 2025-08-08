@@ -4,7 +4,7 @@ import { useLocation } from "react-router";
 import { UserContext } from "../context/useContext";
 import axios, { isAxiosError } from "axios";
 import socket from "../socket/socket";
-import { ROUTES } from "../constants/routes";
+import { ROUTES } from "../routes/routes";
 
 interface Game {
   name: string;
@@ -57,32 +57,35 @@ const SideBar = () => {
     }
   };
   return (
-    <div className=" bg-[#181818] flex flex-shrink-0 flex-col p-1  ">
-      {Games.map((game, index) => (
-        <Link
-          key={index}
-          to={game.url}
-          className={`${pathname == game.url && "bg-[#303030]"} hover:outline outline-[#303030] hover:cursor-pointer p-1 `}
-        >
-          {game.name}
-        </Link>
-      ))}
-      <div className="mt-auto">
-        {user && <p>Hello {user.userName}</p>}
-        <button
-          onClick={onLogout}
-          className="hover:outline outline-[#303030] hover:cursor-pointer p-1 w-full "
-        >
-          {" "}
-          logout
-        </button>
-        {isConnected === false ? (
-          <p className="bg-red-500 p-1"> disconnected</p>
-        ) : (
-          <p className="bg-green-500 p-1">connected</p>
-        )}
+    <>
+      <div className=" hidden sm:flex bg-[#181818]  flex-shrink-0 flex-col p-1  ">
+        {Games.map((game, index) => (
+          <Link
+            key={index}
+            to={game.url}
+            className={`${pathname == game.url && "bg-[#303030]"} hover:outline outline-[#303030] hover:cursor-pointer p-1 `}
+          >
+            {game.name}
+          </Link>
+        ))}
+        <div className="mt-auto">
+          {user && <p>Hello {user.userName}</p>}
+          <button
+            onClick={onLogout}
+            className="hover:outline outline-[#303030] hover:cursor-pointer p-1 w-full "
+          >
+            {" "}
+            logout
+          </button>
+          {isConnected === false ? (
+            <p className="bg-red-500 p-1"> disconnected</p>
+          ) : (
+            <p className="bg-green-500 p-1">connected</p>
+          )}
+        </div>
       </div>
-    </div>
+      <div className=" sm:hidden">NavButton</div>
+    </>
   );
 };
 

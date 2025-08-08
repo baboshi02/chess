@@ -1,12 +1,11 @@
 import { useParams } from "react-router";
-import ChessBoard from "../components/chessboard";
+import ChessBoard from "@src/components/chessboard";
 import { DEFAULT_POSITION, type Square } from "chess.js";
 import { useContext, useEffect, useState } from "react";
 import socket from "../socket/socket";
 import axios from "axios";
-import type GameInterface from "../interfaces/game";
-import { UserContext } from "../context/useContext";
-//TODO: Change game joining and game creating logic to http in place of socket io
+import type GameInterface from "@src/interfaces/game";
+import { UserContext } from "@src/context/useContext";
 //TODO: Refactor fetching datato react query
 const MultiplayerChessBoard = () => {
   const { user } = useContext(UserContext)!;

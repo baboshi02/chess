@@ -1,19 +1,20 @@
 import { Routes, Route } from "react-router";
-import App from "../App";
-import MultiPlayer from "../pages/MultiPlayer";
-import MultiplayerIndex from "./MultiplayerIndex";
-import AvailableGames from "../pages/AvailableGames";
-import CreateGame from "../pages/CreateGame";
-import GamesJoined from "../pages/GamesJoined";
-import SignIn from "../pages/SignIn";
-import LogIn from "../pages/LogIn";
-import NotFound from "../pages/NotFound";
-import { ROUTES } from "../constants/routes";
-import MultiplayerChessBoard from "../pages/MultiplayerChessBoard";
-import SinglePlayerChessBoard from "../pages/singlePlayer";
-import Puzzles from "./Puzzles";
-import Index from "./Index";
-import CustomBoard from "./CustomBoard";
+
+import App from "@src/App";
+import MultiPlayer from "@src/pages/MultiPlayer";
+import MultiplayerIndex from "@src/pages/MultiplayerIndex";
+import AvailableGames from "@src/pages/AvailableGames";
+import CreateGame from "@src/pages/CreateGame";
+import GamesJoined from "@src/pages/GamesJoined";
+import SignIn from "@src/pages/SignIn";
+import LogIn from "@src/pages/LogIn";
+import NotFound from "@src/pages/NotFound";
+import { ROUTES } from "@src/routes/routes";
+import MultiplayerChessBoard from "@src/pages/MultiplayerChessBoard";
+import SinglePlayerChessBoard from "@src/pages/singlePlayer";
+import Puzzles from "@src/pages/Puzzles";
+import Index from "@src/pages/Index";
+import CustomBoard from "@src/pages/CustomBoard";
 //extract this out to workspace folder
 const AppRoutes = () => {
   return (

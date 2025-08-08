@@ -1,9 +1,9 @@
 import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { UserContext } from "../context/useContext";
-import { ErrorMessage } from "../components/Message";
-import { RedSubmitButton } from "../components/Button";
-import { Input } from "../components/Input";
+import { UserContext } from "@src/context/useContext";
+import { ErrorMessage } from "@src/components/Message";
+import { RedSubmitButton } from "@src/components/Button";
+import { Input } from "@src/components/Input";
 import {
   signInSchema,
   type signInData,
@@ -11,8 +11,8 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import axios, { isAxiosError } from "axios";
-import type User from "../interfaces/user";
-import { ROUTES } from "../constants/routes";
+import type User from "@src/interfaces/user";
+import { ROUTES } from "@src/routes/routes";
 
 const SignIn = () => {
   const navigate = useNavigate();

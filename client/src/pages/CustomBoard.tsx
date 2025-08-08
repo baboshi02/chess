@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Chess, DEFAULT_POSITION } from "chess.js";
-import { Button } from "./Button";
+import { Button } from "@src/components/Button";
 import { Chessboard } from "react-chessboard";
-import { Input } from "./Input";
+import { Input } from "@src/components/Input";
 //Change this into a page
 const CustomBoard = () => {
   const [fen, setFen] = useState<string>(DEFAULT_POSITION);
@@ -27,7 +27,9 @@ const CustomBoard = () => {
   };
   return (
     <div>
-      <Chessboard boardWidth={500} position={fen} />
+      <div className="w-sm  md:w-xl mx-auto">
+        <Chessboard position={fen} />
+      </div>
       <form className="flex flex-col" onSubmit={handleSubmit}>
         <Input
           onChange={(e) => setText(e.target.value)}

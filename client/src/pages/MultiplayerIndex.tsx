@@ -1,8 +1,8 @@
 import { useNavigate } from "react-router";
-import { Button } from "./Button";
+import { Button } from "@src/components/Button";
 import axios from "axios";
-import socket from "../socket/socket";
-import { ROUTES } from "../constants/routes";
+import socket from "@src/socket/socket";
+import { ROUTES } from "@src/routes/routes";
 
 const MultiplayerIndex = () => {
   const navigate = useNavigate();

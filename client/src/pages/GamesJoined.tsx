@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
-import GameCard from "../components/GameCard";
+import GameCard from "@src/components/GameCard";
 import axios from "axios";
-import type GameInterface from "../interfaces/game";
+import type GameInterface from "@src/interfaces/game";
 
 const GamesJoined = () => {
   const {

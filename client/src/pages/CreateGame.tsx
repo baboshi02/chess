@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
-import socket from "../socket/socket";
+import socket from "@src/socket/socket";
 
 const CreateGame = () => {
   const navigate = useNavigate();
