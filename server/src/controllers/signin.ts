@@ -8,6 +8,8 @@ import {
 } from "../errors/ApiErrors";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
+import bcrypt from "bcrypt";
+//TODO: change userName to username
 
 dotenv.config();
 const signinController = async (req: Request, res: Response) => {
@@ -21,10 +23,11 @@ const signinController = async (req: Request, res: Response) => {
     if (await userExists({ email: email })) {
       throw new UserExistsError();
     }
+    const hashedPassword = await bcrypt.hash(password, 10);
     const createdUser = await createUser({
       userName,
       email,
-      password,
+      password: hashedPassword,
     });
     const token = jwt.sign(
       { id: createdUser.id },

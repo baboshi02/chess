@@ -2,14 +2,10 @@ import { Request, Response, NextFunction } from "express";
 import dotenv from "dotenv";
 import jwt, { JwtPayload } from "jsonwebtoken";
 import { getUserById } from "../services/user.services";
+import { BaseApiError, VerificationError } from "../errors/ApiErrors";
 
 //TODO: fix user state
 dotenv.config();
-class VerificationError extends Error {
-  constructor(message?: string) {
-    super(message);
-  }
-}
 
 const authenticationMiddleWare = async (
   req: Request,
@@ -30,7 +26,7 @@ const authenticationMiddleWare = async (
     (req as any).userId = user.id;
     next();
   } catch (error) {
-    if (error instanceof VerificationError) {
+    if (error instanceof BaseApiError) {
       res.status(401);
     }
     res.status(401).json({ message: "looks like user is not verified" });

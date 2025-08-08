@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { getUser } from "../services/user.services";
 import jwt from "jsonwebtoken";
+import bcrypt from "bcrypt";
 
 class FieldsError extends Error {
   constructor(message?: string) {
@@ -25,8 +26,8 @@ const loginController = async (req: Request, res: Response) => {
     if (!user) {
       throw new FieldsError();
     }
-    const isPasswordMatch = user.password === password;
-    if (!isPasswordMatch) {
+    const match = await bcrypt.compare(password, user.password);
+    if (!match) {
       throw new FieldsError();
     }
     const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET || "secret");

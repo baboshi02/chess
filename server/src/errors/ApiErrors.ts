@@ -57,3 +57,9 @@ export class UserExistsError extends BaseApiError {
     super(400, message);
   }
 }
+export class VerificationError extends BaseApiError {
+  constructor() {
+    const message = "looks like user is not verified";
+    super(401, message);
+  }
+}

@@ -34,7 +34,6 @@ export const joinGame = async (gameId: string, userId: string) => {
     updateFields.playerWhite = player2ObjectId;
   }
   updateFields.playerTurn = updateFields.playerWhite;
-  console.log(updateFields);
   return await game.updateOne(updateFields);
 };
 
@@ -95,10 +94,10 @@ export const getJoinedGames = async (playerId: string) => {
   const playerObjectId = new Types.ObjectId(playerId);
   const Query: FilterQuery<GameInterface> = {
     status: Status.InProgress,
-    $or: [{ player1: playerObjectId}, {player2: playerObjectId }],
+    $or: [{ player1: playerObjectId }, { player2: playerObjectId }],
   };
-  const games=  await GameModel.find(Query);
-  return games
+  const games = await GameModel.find(Query);
+  return games;
 };
 /**Get past games of user
  *@param playerId id of player

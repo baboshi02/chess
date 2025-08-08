@@ -4,12 +4,14 @@ import dotenv from "dotenv";
 import socketHandler from "./sockets/socketHandlers";
 import connectDatabase from "./database";
 import connectApp from "./app";
+
 //TODO: Implement stockfish with different levels
 //TODO: Implement puzzles
 //TODO: Implement password hashing algorithm
 //TODO: utilize process env more effieciently
 //TODO: Make user to only be able to get into one game if he chooses to make another game then the first one should be counted as resigned
 //TODO: Implement Basic Time Control
+//TODO: Implement error middleware
 
 dotenv.config();
 //database connection
