@@ -13,7 +13,7 @@ import {
 } from "@src/interfaces/schemas/loginSchema";
 import axios, { isAxiosError } from "axios";
 import type User from "@src/interfaces/user";
-import { ROUTES } from "@src/routes/routes";
+import { ROUTES } from "@src/routes/MyRoutes";
 const LogIn = () => {
   const { setIsAuthenticated, setUser } = useContext(UserContext)!;
   const [message, setMessage] = useState<string>();

@@ -4,7 +4,7 @@ import { useLocation } from "react-router";
 import { UserContext } from "../context/useContext";
 import axios, { isAxiosError } from "axios";
 import socket from "../socket/socket";
-import { ROUTES } from "../routes/routes";
+import { ROUTES } from "../routes/MyRoutes";
 
 interface Game {
   name: string;

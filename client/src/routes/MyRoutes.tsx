@@ -9,13 +9,26 @@ import GamesJoined from "@src/pages/GamesJoined";
 import SignIn from "@src/pages/SignIn";
 import LogIn from "@src/pages/LogIn";
 import NotFound from "@src/pages/NotFound";
-import { ROUTES } from "@src/routes/routes";
 import MultiplayerChessBoard from "@src/pages/MultiplayerChessBoard";
 import SinglePlayerChessBoard from "@src/pages/singlePlayer";
 import Puzzles from "@src/pages/Puzzles";
 import Index from "@src/pages/Index";
 import CustomBoard from "@src/pages/CustomBoard";
 //extract this out to workspace folder
+export const ROUTES = {
+  HOME: "/",
+  SINGLEPLAYER: "/single-player",
+  MULTIPLAYER: "/multiplayer",
+  AVAILABLEGAMES: "/multiplayer/available-games",
+  CREATEGAME: "/multiplayer/create-game",
+  GAME: "/multiplayer/:gameId",
+  CURRENT_GAMES: "/current-games",
+  PUZZLES: "/puzzles",
+  SIGNIN: "/signin",
+  LOGIN: "/login",
+  WILDCARD: "/*",
+  CUSTOMBOARD: "/custom",
+};
 const AppRoutes = () => {
   return (
     <Routes>

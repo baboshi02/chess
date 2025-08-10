@@ -9,23 +9,21 @@ import {
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 import bcrypt from "bcrypt";
-//TODO: change userName to username
 
 dotenv.config();
 const signinController = async (req: Request, res: Response) => {
   try {
     if (!req.body) throw new InvalidBodyError();
-    const { userName, email, password }: UserInterface = req.body;
-    if (!userName || !email || !password) {
+    const { username, email, password }: UserInterface = req.body;
+    if (!username || !email || !password) {
       throw new InvalidBodyError();
     }
-    //Check if email exists
     if (await userExists({ email: email })) {
       throw new UserExistsError();
     }
     const hashedPassword = await bcrypt.hash(password, 10);
     const createdUser = await createUser({
-      userName,
+      username,
       email,
       password: hashedPassword,
     });

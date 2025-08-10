@@ -6,12 +6,12 @@ import socket from "../socket/socket";
 import axios from "axios";
 import type GameInterface from "@src/interfaces/game";
 import { UserContext } from "@src/context/useContext";
+import { useQuery } from "@tanstack/react-query";
 //TODO: Refactor fetching datato react query
 const MultiplayerChessBoard = () => {
   const { user } = useContext(UserContext)!;
   const { gameId } = useParams();
   const [fen, setFen] = useState(DEFAULT_POSITION);
-  const [orientation, setOrientation] = useState<"white" | "black">("white");
   const [isGameOver, setIsGameOver] = useState(false);
   const [gameOverMessage, setGameOverMessage] = useState("");
   const onDrop = async (source: Square, destination: Square) => {
@@ -23,25 +23,6 @@ const MultiplayerChessBoard = () => {
     await axios.post(`/api/games/${gameId}/move`, { move });
   };
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const res = await axios.get<GameInterface>(
-          `/api/games/${gameId}/position`,
-          {
-            withCredentials: true,
-          },
-        );
-        setFen(res.data.fen);
-        if (res.data.playerWhite == user?._id) {
-          setOrientation("white");
-        } else if (res.data.playerBlack == user?._id) {
-          setOrientation("black");
-        }
-      } catch (error) {
-        console.error(error);
-      }
-    };
-    fetchData();
     socket.on("move", (fen) => {
       console.log("fen: ", fen);
       setFen(fen);
@@ -51,6 +32,20 @@ const MultiplayerChessBoard = () => {
       setGameOverMessage(message);
     });
   }, []);
+  const { data, isLoading, isError } = useQuery<GameInterface>({
+    queryKey: ["game"],
+    queryFn: async () => {
+      const res = await axios.get<GameInterface>(`/api/games/${gameId}`, {
+        withCredentials: true,
+      });
+      setFen(res.data.fen);
+      return res.data;
+    },
+  });
+
+  if (isLoading) return <p>Loading...</p>;
+  if (isError) return <p>Error occured</p>;
+  const boardOrientation = data?.playerBlack == user?._id ? "black" : "white";
   return (
     <div className="text-center">
       <ChessBoard
@@ -58,7 +53,7 @@ const MultiplayerChessBoard = () => {
         position={fen}
         isGameOver={isGameOver}
         onDrop={onDrop}
-        boardOrientation={orientation}
+        boardOrientation={boardOrientation}
       />
       {isGameOver && <p>{gameOverMessage}</p>}
     </div>

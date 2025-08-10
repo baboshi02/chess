@@ -3,7 +3,7 @@ import { UserInterface } from "../interfaces/user";
 
 const UserSchema = new Schema<UserInterface>(
   {
-    userName: { type: String, required: true, unique: true },
+    username: { type: String, required: true, unique: true },
     password: { type: String, required: true },
     email: { type: String, required: true, unique: true },
   },

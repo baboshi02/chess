@@ -1,7 +1,7 @@
 import { Router } from "express";
-import signinController from "../controllers/signin";
-import loginController from "../controllers/login";
-import logoutController from "../controllers/logout";
+import signinController from "../controllers/singinController";
+import loginController from "../controllers/loginController";
+import logoutController from "../controllers/logoutController";
 
 const router = Router();
 router.post("/signin", signinController);
