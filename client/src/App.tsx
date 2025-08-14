@@ -5,13 +5,14 @@ import { UserContext } from "@src/context/useContext";
 //TODO: Fix screen is not full, change chess size to be dynamic.
 //TODO: Make it functional on mobile devices.
 //TODO: Install shadcnui and make the frontend beautiful
+//TODO: There is an error when viewing available games that says games . mop is not a function
 const App = () => {
   const { isAuthenticated } = useContext(UserContext);
   if (isAuthenticated === false) return <Navigate to="/login" />;
   return (
     <div className="h-screen text-white bg-[#212121] sm:flex">
       <SideBar />
-      <div className="flex justify-center items-center  flex-grow    ">
+      <div className="flex justify-center items-center p-2  flex-grow    ">
         <Outlet />
       </div>
     </div>

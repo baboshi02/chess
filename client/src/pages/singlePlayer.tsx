@@ -2,6 +2,7 @@ import { type Square, Chess } from "chess.js";
 import ChessBoard from "@src/components/chessboard";
 import { useRef, useState } from "react";
 import { Button } from "@src/components/Button";
+import { Chessboard } from "react-chessboard";
 
 const SinglePlayerChessBoard = () => {
   const chessRef = useRef(new Chess());
@@ -29,13 +30,10 @@ const SinglePlayerChessBoard = () => {
     setFen(chess.fen());
   };
   return (
-    <div>
-      <ChessBoard
-        isGameOver={isGameOver}
-        boardWidth={500}
-        position={fen}
-        onDrop={onDrop}
-      />
+    <div className="outline outline-red-200 min-w-[250px] w-full max-w-[500px]">
+      <div className="min-w-[250px] w-full max-w-[500px]">
+        <ChessBoard isGameOver={isGameOver} onDrop={onDrop} />
+      </div>
       {isGameOver && (
         <div>
           <p>Game over</p>

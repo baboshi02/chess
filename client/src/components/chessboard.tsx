@@ -15,7 +15,7 @@ const ChessBoard = (chessBoardProps: Props) => {
     <>
       <audio src={chessSound} ref={audioRef} />
       <Chessboard
-        onPieceDrop={(source, destination, piece) => {
+        onPieceDrop={(source, destination, _) => {
           try {
             if (isGameOver) return false;
             onDrop(source, destination);
