@@ -32,7 +32,7 @@ const SinglePlayerChessBoard = () => {
   return (
     <div className="outline outline-red-200 min-w-[250px] w-full max-w-[500px]">
       <div className="min-w-[250px] w-full max-w-[500px]">
-        <ChessBoard isGameOver={isGameOver} onDrop={onDrop} />
+        <ChessBoard fen={fen} isGameOver={isGameOver} onDrop={onDrop}  />
       </div>
       {isGameOver && (
         <div>
