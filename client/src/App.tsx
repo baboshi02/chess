@@ -3,6 +3,7 @@ import SideBar from "@components/SideBar";
 import { useContext } from "react";
 import { UserContext } from "@src/context/useContext";
 //TODO: Fix screen is not full, change chess size to be dynamic.
+//TODO: Insert the styling of dynamic chessboard inside the chessboard component itself.
 //TODO: Make it functional on mobile devices.
 //TODO: Install shadcnui and make the frontend beautiful
 //TODO: There is an error when viewing available games that says games . mop is not a function

@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { Button } from "@src/components/Button";
 import axios from "axios";
 import socket from "@src/socket/socket";
@@ -26,6 +26,7 @@ const MultiplayerIndex = () => {
     <div>
       <Button onClick={handleJoinGame}>Join Game</Button>
       <Button onClick={handleCreateGame}>Create Game</Button>
+      <Link to={ROUTES.CURRENT_GAMES}> <Button>Games Joined</Button></Link>
     </div>
   );
 };

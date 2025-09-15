@@ -7,14 +7,16 @@ import chessSound from "../public/chess_sound.mp4";
 interface Props extends ChessboardProps {
   onDrop: (from: Square, destination: Square) => void;
   isGameOver: boolean;
+  fen:string
 }
 const ChessBoard = (chessBoardProps: Props) => {
-  const { onDrop, isGameOver, ...restProps } = chessBoardProps;
+  const { onDrop, isGameOver,fen, ...restProps } = chessBoardProps;
   const audioRef = useRef(null);
   return (
     <>
       <audio src={chessSound} ref={audioRef} />
       <Chessboard
+      position={fen}
         onPieceDrop={(source, destination, _) => {
           try {
             if (isGameOver) return false;

@@ -30,12 +30,12 @@ const SinglePlayerChessBoard = () => {
     setFen(chess.fen());
   };
   return (
-    <div className="outline outline-red-200 min-w-[250px] w-full max-w-[500px]">
+    <div className=" min-w-[250px] w-full max-w-[500px]">
       <div className="min-w-[250px] w-full max-w-[500px]">
         <ChessBoard fen={fen} isGameOver={isGameOver} onDrop={onDrop}  />
       </div>
       {isGameOver && (
-        <div>
+        <div className="text-center">
           <p>Game over</p>
           <Button
             onClick={() => {
