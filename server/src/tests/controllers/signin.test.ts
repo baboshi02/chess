@@ -7,7 +7,7 @@ jest.mock("../../services/user.services");
 describe("POST /signin", () => {
   const app = createApp();
   const example_payload = {
-    userName: "Ahmed",
+    username: "Ahmed",
     email: "drhameid@yahoo.com",
     password: "ahmedaa02",
   };

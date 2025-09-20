@@ -68,7 +68,7 @@ const SideBar = () => {
           </Link>
         ))}
         <div className="mt-auto">
-          {user && <p>Hello {user.userName}</p>}
+          {user && <p>Hello {user.username}</p>}
           <button
             onClick={onLogout}
             className="hover:outline outline-[#303030] hover:cursor-pointer p-1 w-full "

@@ -13,9 +13,16 @@ import bcrypt from "bcrypt";
 dotenv.config();
 const signinController = async (req: Request, res: Response) => {
   try {
-    if (!req.body) throw new InvalidBodyError();
+    if (!req.body) {
+      console.log("invalid body");
+      throw new InvalidBodyError();
+    }
     const { username, email, password }: UserInterface = req.body;
-    if (!username || !email || !password) {
+    if (!(username && email && password)) {
+      console.log("username: ", username);
+      console.log("password: ", password);
+      console.log("email: ", email);
+      console.log("Invalid parameter");
       throw new InvalidBodyError();
     }
     if (await userExists({ email: email })) {

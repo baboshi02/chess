@@ -46,7 +46,7 @@ const SignIn = () => {
       }
     }
   };
-  errors.userName && setMessage(errors.userName.message);
+  errors.username && setMessage(errors.username.message);
   errors.email && setMessage(errors.email.message);
   errors.password && setMessage(errors.password.message);
   return (
@@ -56,7 +56,7 @@ const SignIn = () => {
         onSubmit={handleSubmit(onSubmit)}
       >
         <h1 className="text-3xl text-white "> Sign in</h1>
-        <Input {...register("userName")} placeholder="username" />
+        <Input {...register("username")} placeholder="username" />
         <Input {...register("email")} placeholder="email" />
         <Input
           {...register("password")}
