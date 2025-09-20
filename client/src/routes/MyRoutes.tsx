@@ -27,7 +27,8 @@ export const ROUTES = {
   SIGNIN: "/signin",
   LOGIN: "/login",
   WILDCARD: "/*",
-  CUSTOMBOARD: "/custom",
+  // TODO: Add custom board
+  // CUSTOMBOARD: "/custom",
 };
 const AppRoutes = () => {
   return (
@@ -40,13 +41,12 @@ const AppRoutes = () => {
         />
         <Route path={ROUTES.MULTIPLAYER} element={<MultiPlayer />}>
           <Route index element={<MultiplayerIndex />} />
-        <Route path={ROUTES.CURRENT_GAMES} element={<GamesJoined />} />
+          <Route path={ROUTES.CURRENT_GAMES} element={<GamesJoined />} />
           <Route path={ROUTES.AVAILABLEGAMES} element={<AvailableGames />} />
           <Route path={ROUTES.CREATEGAME} element={<CreateGame />} />
           <Route path={ROUTES.GAME} element={<MultiplayerChessBoard />} />
         </Route>
         <Route path={ROUTES.PUZZLES} element={<Puzzles />} />
-        <Route path={ROUTES.CUSTOMBOARD} element={<CustomBoard />} />
       </Route>
       <Route path={ROUTES.SIGNIN} element={<SignIn />} />
       <Route path={ROUTES.LOGIN} element={<LogIn />} />

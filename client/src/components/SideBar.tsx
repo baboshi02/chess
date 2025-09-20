@@ -39,7 +39,8 @@ const SideBar = () => {
   const Games: Game[] = [
     { name: "Single Player", url: ROUTES.SINGLEPLAYER },
     { name: "Multiplayer", url: ROUTES.MULTIPLAYER },
-    { name: "Board Editor", url: ROUTES.CUSTOMBOARD },
+    //TODO: To add board editor feature
+    // { name: "Board Editor", url: ROUTES.CUSTOMBOARD },
   ];
   const onLogout = async () => {
     try {

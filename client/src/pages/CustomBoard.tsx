@@ -11,7 +11,7 @@ const CustomBoard = () => {
   const handleReset = (e: FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
-    setFen("start");
+    setFen(DEFAULT_POSITION);
     setText("");
   };
   const handleSubmit = (e: FormEvent) => {
