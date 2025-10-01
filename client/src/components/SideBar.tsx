@@ -36,7 +36,7 @@ const SideBar = () => {
   const { user } = useContext(UserContext)!;
   const navigate = useNavigate();
   const { setIsAuthenticated } = useContext(UserContext)!;
-  const Games: Game[] = [
+  const games: Game[] = [
     { name: "Single Player", url: ROUTES.SINGLEPLAYER },
     { name: "Multiplayer", url: ROUTES.MULTIPLAYER },
     //TODO: To add board editor feature
@@ -57,34 +57,32 @@ const SideBar = () => {
     }
   };
   return (
-    <>
-      <div className=" hidden sm:flex bg-[#181818]  flex-shrink-0 flex-col p-1  ">
-        {Games.map((game, index) => (
-          <Link
-            key={index}
-            to={game.url}
-            className={`${pathname == game.url && "bg-[#303030]"} hover:outline outline-[#303030] hover:cursor-pointer p-1 `}
-          >
-            {game.name}
-          </Link>
-        ))}
-        <div className="mt-auto">
-          {user && <p>Hello {user.username}</p>}
-          <button
-            onClick={onLogout}
-            className="hover:outline outline-[#303030] hover:cursor-pointer p-1 w-full "
-          >
-            {" "}
-            logout
-          </button>
-          {isConnected === false ? (
-            <p className="bg-red-500 p-1"> disconnected</p>
-          ) : (
-            <p className="bg-green-500 p-1">connected</p>
-          )}
-        </div>
+    <div className=" hidden sm:flex bg-[#181818]  flex-shrink-0 flex-col p-1  ">
+      {games.map((game, index) => (
+        <Link
+          key={index}
+          to={game.url}
+          className={`${pathname == game.url && "bg-[#303030]"} hover:outline outline-[#303030] hover:cursor-pointer p-1 `}
+        >
+          {game.name}
+        </Link>
+      ))}
+      <div className="mt-auto">
+        {user && <p>Hello {user.username}</p>}
+        <button
+          onClick={onLogout}
+          className="hover:outline outline-[#303030] hover:cursor-pointer p-1 w-full "
+        >
+          {" "}
+          logout
+        </button>
+        {isConnected === false ? (
+          <p className="bg-red-500 p-1"> disconnected</p>
+        ) : (
+          <p className="bg-green-500 p-1">connected</p>
+        )}
       </div>
-    </>
+    </div>
   );
 };
 

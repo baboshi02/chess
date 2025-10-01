@@ -1,8 +1,22 @@
 import { useState } from "react";
 import ButtonDown from "./ButtonDown";
 import ButtonUp from "./ButtonUp";
+import { ROUTES } from "@src/routes/MyRoutes";
+import { Button } from "./Button";
+import { useNavigate } from "react-router";
 const MobileSideBar = () => {
   const [isEnabled, setIsEnabled] = useState(false);
+  const navigate = useNavigate();
+  interface Game {
+    name: string;
+    url: string;
+  }
+  const games: Game[] = [
+    { name: "Single Player", url: ROUTES.SINGLEPLAYER },
+    { name: "Multiplayer", url: ROUTES.MULTIPLAYER },
+    //TODO: To add board editor feature
+    // { name: "Board Editor", url: ROUTES.CUSTOMBOARD },
+  ];
   return (
     <div className="sm:hidden ">
       <button
@@ -12,10 +26,17 @@ const MobileSideBar = () => {
         {isEnabled ? <ButtonUp /> : <ButtonDown />}
       </button>
       {isEnabled && (
-        <div className="flex  flex-col justify-center items-center sm-hidden text-3xl text-red-500 absolute top-0 right-0 left-0 bottom-0 bg-black z-10 ">
-          <p>foo</p>
-          <p>bar</p>
-          <p> baz</p>
+        <div className="flex gap-1  flex-col justify-center items-center sm-hidden text-3xl  absolute top-0 right-0 left-0 bottom-0 bg-[#212121] z-10 ">
+          {games.map((game) => (
+            <Button
+              onClick={() => {
+                setIsEnabled(false);
+                navigate(game.url);
+              }}
+            >
+              {game.name}
+            </Button>
+          ))}
         </div>
       )}
     </div>
