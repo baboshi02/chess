@@ -84,7 +84,7 @@ const SideBar = () => {
           )}
         </div>
       </div>
-      <button className=" sm:hidden">
+      <button className=" sm:hidden  self-start">
         <svg
           width="15"
           height="15"

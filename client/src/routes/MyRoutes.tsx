@@ -13,8 +13,7 @@ import MultiplayerChessBoard from "@src/pages/MultiplayerChessBoard";
 import SinglePlayerChessBoard from "@src/pages/singlePlayer";
 import Puzzles from "@src/pages/Puzzles";
 import Index from "@src/pages/Index";
-import CustomBoard from "@src/pages/CustomBoard";
-//extract this out to workspace folder
+//TODO: extract this out to workspace folder
 export const ROUTES = {
   HOME: "/",
   SINGLEPLAYER: "/single-player",

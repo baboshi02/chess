@@ -11,7 +11,7 @@ const App = () => {
   const { isAuthenticated } = useContext(UserContext);
   if (isAuthenticated === false) return <Navigate to="/login" />;
   return (
-    <div className="h-screen text-white bg-[#212121] sm:flex">
+    <div className="h-screen text-white bg-[#212121] flex">
       <SideBar />
       <div className="flex justify-center items-center p-2  flex-grow    ">
         <Outlet />

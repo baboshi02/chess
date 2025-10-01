@@ -51,7 +51,7 @@ const loginController = async (req: Request, res: Response) => {
       return;
     }
     console.error(error);
-    res.status(400).json({ message: "Make sure to fill all the fields" });
+    res.status(400).json({ message: "Unkown error occured" });
   }
 };
 

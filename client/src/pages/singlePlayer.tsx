@@ -30,17 +30,20 @@ const SinglePlayerChessBoard = () => {
     setFen(chess.fen());
   };
   return (
-    <div className=" min-w-[250px] w-full max-w-[500px]">
-      <div className="min-w-[250px] w-full max-w-[500px]">
-        <ChessBoard fen={fen} isGameOver={isGameOver} onDrop={onDrop}  />
+    <div className="w-full max-w-[500px] mx-auto p-4">
+      <div className="relative w-full pb-[100%]">
+        <div className="absolute inset-0">
+          <ChessBoard fen={fen} isGameOver={isGameOver} onDrop={onDrop} />
+        </div>
       </div>
       {isGameOver && (
-        <div className="text-center">
-          <p>Game over</p>
+        <div className="text-center mt-4">
+          <p className="text-xl font-semibold">Game over</p>
           <Button
             onClick={() => {
               chess.reset();
-              (setIsGameOver(false), setFen(chess.fen()));
+              setIsGameOver(false);
+              setFen(chess.fen());
             }}
           >
             Restart
