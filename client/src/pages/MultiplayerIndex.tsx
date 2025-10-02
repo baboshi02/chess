@@ -3,9 +3,11 @@ import { Button } from "@src/components/Button";
 import axios from "axios";
 import socket from "@src/socket/socket";
 import { ROUTES } from "@src/routes/MyRoutes";
+import { useState } from "react";
 
 const MultiplayerIndex = () => {
   const navigate = useNavigate();
+  const [isError, setIsError] = useState(false);
   const handleCreateGame = async () => {
     try {
       const res = await axios.post<string>("/api/games", undefined, {
@@ -16,6 +18,24 @@ const MultiplayerIndex = () => {
       socket.emit("create_game", gameId);
       navigate(ROUTES.CREATEGAME);
     } catch (e) {
+      if (axios.isAxiosError(e)) {
+        if (e.response && e.response.status === 409) {
+          console.warn(
+            "Conflict (409): Game creation failed, perhaps a game already exists or there's a unique constraint violation.",
+          );
+          setIsError(true);
+        } else {
+          console.error("An API error occurred:", e.message);
+        }
+      } else {
+        console.error("An unexpected error occurred:", e);
+      }
+    }
+  };
+  const handleResignGame = async () => {
+    try {
+      await axios.put("/api/resign");
+    } catch (e) {
       console.error(e);
     }
   };
@@ -24,9 +44,29 @@ const MultiplayerIndex = () => {
   };
   return (
     <div>
-      <Button onClick={handleJoinGame}>Join Game</Button>
-      <Button onClick={handleCreateGame}>Create Game</Button>
-      <Link to={ROUTES.CURRENT_GAMES}> <Button>Games Joined</Button></Link>
+      {!isError ? (
+        <>
+          <Button onClick={handleJoinGame}>Join Game</Button>
+          <Button onClick={handleCreateGame}>Create Game</Button>
+          <Link to={ROUTES.CURRENT_GAMES}>
+            <Button>Games Joined</Button>
+          </Link>
+        </>
+      ) : (
+        <>
+          <p>
+            You already joined a game are you sure you want to create another?
+          </p>
+          <Button
+            onClick={() => {
+              handleResignGame();
+              handleJoinGame();
+            }}
+          >
+            Yes
+          </Button>
+        </>
+      )}
     </div>
   );
 };

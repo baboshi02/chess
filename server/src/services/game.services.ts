@@ -223,3 +223,15 @@ export const Turn = async (gameId: string): Promise<Color | null> => {
   const chessGame = new Chess(fen);
   return chessGame.turn();
 };
+
+export const userColor = async (
+  gameId: string,
+  userId: string,
+): Promise<Color | null> => {
+  const game = await getGame(gameId);
+  if (!game) return null;
+  const { playerWhite, playerBlack } = game;
+  if (playerWhite.equals(userId)) return "w";
+  else if (playerBlack.equals(userId)) return "b";
+  return null;
+};

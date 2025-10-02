@@ -47,15 +47,19 @@ const MultiplayerChessBoard = () => {
   if (isError) return <p>Error occured</p>;
   const boardOrientation = data?.playerBlack == user?._id ? "black" : "white";
   return (
-    <div className="text-center">
-      <ChessBoard
-        boardWidth={500}
-        position={fen}
-        isGameOver={isGameOver}
-        onDrop={onDrop}
-        boardOrientation={boardOrientation}
-      />
-      {isGameOver && <p>{gameOverMessage}</p>}
+    <div className="w-full max-w-[500px] mx-auto p-4">
+      <div className="relative w-full">
+        <div className="text-center">
+          <ChessBoard
+            boardWidth={500}
+            position={fen}
+            isGameOver={isGameOver}
+            onDrop={onDrop}
+            boardOrientation={boardOrientation}
+          />
+          {isGameOver && <p>{gameOverMessage}</p>}
+        </div>
+      </div>
     </div>
   );
 };

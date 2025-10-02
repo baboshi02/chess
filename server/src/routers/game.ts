@@ -8,6 +8,7 @@ import {
 import moveController from "../controllers/makeMoveController";
 import chessGameController from "../controllers/getGameController";
 import joinedGamesController from "../controllers/getJoinedGamesController";
+import { resignGameController } from "../controllers/exitGameController";
 
 const router = Router();
 router.post("/", createGameController);
@@ -17,4 +18,5 @@ router.get("/joined", joinedGamesController);
 router.post("/:gameId/join", joinGameController);
 router.post("/:gameId/move", moveController);
 router.get("/:gameId/", chessGameController);
+router.put("/resign", resignGameController);
 export default router;

@@ -2,6 +2,7 @@ import { Request, Response } from "express";
 import { createGame, isInGame } from "../services/game.services";
 import { BaseApiError, UserAlreadyInGameError } from "../errors/ApiErrors";
 
+//TODO: Extract the in game to its own controller
 const createGameController = async (req: Request, res: Response) => {
   try {
     const { userId } = req as any;
