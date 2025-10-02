@@ -3,7 +3,7 @@ import { Outlet } from "react-router";
 
 const MultiPlayer = () => {
   return (
-    <div>
+    <div className="p-2">
       <p>Multiplayer</p>
       <Outlet />
     </div>
